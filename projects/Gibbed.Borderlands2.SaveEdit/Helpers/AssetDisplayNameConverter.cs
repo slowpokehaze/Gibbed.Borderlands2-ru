@@ -293,7 +293,6 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
                 { "MagSize", "Магазин" },
                 { "Damage", "Урон" },
                 { "Firerate", "Скорострельность" },
-                { "FireRate", "Скорострельность" },
                 { "Accuracy", "Точность" },
                 { "Acc", "Точность" },
                 { "Critical", "Крит" },
