@@ -86,7 +86,8 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
 
         private static readonly HashSet<string> ManufacturerTokens = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
-            "Bandit", "Dahl", "Hyperion", "Jakobs", "Maliwan", "Tediore", "Torgue", "Vladof",
+            "Bandit", "BanditMade", "Dahl", "Hyperion", "Jakobs", "Maliwan", "Malwan", "Tediore", "Tedior",
+            "Torgue", "Vladof", "Anshin", "Pangolin", "Gearbox",
         };
 
         private static readonly Dictionary<string, string> RarityByNumber =
@@ -282,6 +283,12 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
                 { "Sight", "Прицел" },
                 { "Stock", "Приклад" },
                 { "Accessory", "Аксессуар" },
+                { "Battery", "Батарея" },
+                { "Capacitor", "Конденсатор" },
+                { "Payload", "Заряд" },
+                { "Delivery", "Доставка" },
+                { "Fuse", "Фитиль" },
+                { "Sphere", "Радиус" },
                 { "Elemental", "Элемент" },
                 { "Material", "Материал" },
             };
@@ -290,6 +297,16 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
         private static readonly List<KeyValuePair<string, string>> AccessoryNames =
             new List<KeyValuePair<string, string>>
             {
+                new KeyValuePair<string, string>("CrackedSash", "Перевязь"),
+                new KeyValuePair<string, string>("Absorption", "Поглощение"),
+                new KeyValuePair<string, string>("Juggernaut", "Джаггернаут"),
+                new KeyValuePair<string, string>("Chimera", "Химера"),
+                new KeyValuePair<string, string>("Booster", "Бустер"),
+                new KeyValuePair<string, string>("ThresherRaid", "Стероидный (рейд)"),
+                new KeyValuePair<string, string>("Impact", "Импакт"),
+                new KeyValuePair<string, string>("Spike", "Шипы"),
+                new KeyValuePair<string, string>("Roid", "Стероидный"),
+                new KeyValuePair<string, string>("Nova", "Волна"),
                 new KeyValuePair<string, string>("MoonClip", "Лунная обойма"),
                 new KeyValuePair<string, string>("ShotgunShell", "Картечь"),
                 new KeyValuePair<string, string>("VerticalGrip", "Вертикальная рукоять"),
@@ -413,14 +430,19 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
                     accessoryName = "Аксессуар";
                 }
 
-                // tier suffix: trailing or embedded number, e.g. Bayonet_1, Tech_3_Firerate
+                // tier suffix for weapon accessories (Bayonet_1, Tech_3_Firerate);
+                // shield accessory numbers are effect tiers, not worth showing
                 var numberMatch = System.Text.RegularExpressions.Regex.Match(tail, @"_(\d+)");
-                if (numberMatch.Success == true)
+                var isShieldAccessory = path.Contains("Shields") == true;
+                if (numberMatch.Success == true &&
+                    (isShieldAccessory == false ||
+                     tail.IndexOf("Bayonet", StringComparison.OrdinalIgnoreCase) >= 0))
                 {
                     accessoryName += $" [{numberMatch.Groups[1].Value}]";
                 }
 
-                return $"Аксессуар ({accessoryName})";
+                var slotLabel = path.Contains("Shields") == true ? "Спецспособность" : "Аксессуар";
+                return $"{slotLabel} ({accessoryName})";
             }
 
             if (slot == "Material")
