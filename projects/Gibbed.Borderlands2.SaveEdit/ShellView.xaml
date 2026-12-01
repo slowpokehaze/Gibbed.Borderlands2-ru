@@ -57,9 +57,9 @@
                     <Image Width="16"
                            Height="16"
                            Source="Resources\fugue\document.png" />
-                    <Label Content="New" />
+                    <Label Content="Новый" />
                 </StackPanel>
-                <Button.ToolTip>New (Ctrl+N)</Button.ToolTip>
+                <Button.ToolTip>Новый (Ctrl+N)</Button.ToolTip>
             </Button>
             <xctk:DropDownButton>
                 <xctk:DropDownButton.DropDownContent>
@@ -83,9 +83,9 @@
                     <Image Width="16"
                            Height="16"
                            Source="Resources\fugue\folder-open-document.png" />
-                    <Label Content="Open" />
+                    <Label Content="Открыть" />
                 </StackPanel>
-                <Button.ToolTip>Open (Ctrl+O)</Button.ToolTip>
+                <Button.ToolTip>Открыть (Ctrl+O)</Button.ToolTip>
             </Button>
             <Button IsEnabled="{Binding Path=SavePath, Converter={StaticResource NullToBooleanConverter1}, ConverterParameter=true}">
                 <c:Message.Attach>[Event Click] = [Action WriteSave]</c:Message.Attach>
@@ -93,9 +93,9 @@
                     <Image Width="16"
                            Height="16"
                            Source="Resources\fugue\disk.png" />
-                    <Label Content="Save" />
+                    <Label Content="Сохранить" />
                 </StackPanel>
-                <Button.ToolTip>Save (Ctrl+S)</Button.ToolTip>
+                <Button.ToolTip>Сохранить (Ctrl+S)</Button.ToolTip>
             </Button>
             <Button IsEnabled="{Binding Path=SaveFile, Converter={StaticResource NullToBooleanConverter1}, ConverterParameter=true}">
                 <c:Message.Attach>[Event Click] = [Action WriteSaveAs]</c:Message.Attach>
@@ -103,9 +103,9 @@
                     <Image Width="16"
                            Height="16"
                            Source="Resources\fugue\disk-rename.png" />
-                    <Label Content="Save As" />
+                    <Label Content="Сохранить как" />
                 </StackPanel>
-                <Button.ToolTip>Save As (Ctrl+Shift+S)</Button.ToolTip>
+                <Button.ToolTip>Сохранить как (Ctrl+Shift+S)</Button.ToolTip>
             </Button>
         </ToolBar>
         <TabControl TabStripPlacement="Top">
@@ -115,7 +115,7 @@
                         <Image Height="24"
                                Source="Resources\green vault symbol.png" />
                         <Label VerticalAlignment="Center"
-                               Content="General" />
+                               Content="Общее" />
                     </StackPanel>
                 </TabItem.Header>
                 <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Auto"
@@ -130,7 +130,7 @@
                         <Image Height="24"
                                Source="Resources\red skull.png" />
                         <Label VerticalAlignment="Center"
-                               Content="Character" />
+                               Content="Персонаж" />
                     </StackPanel>
                 </TabItem.Header>
                 <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Auto"
@@ -145,7 +145,7 @@
                         <Image Height="24"
                                Source="Resources\wheel.png" />
                         <Label VerticalAlignment="Center"
-                               Content="Vehicle" />
+                               Content="Транспорт" />
                     </StackPanel>
                 </TabItem.Header>
                 <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Auto"
@@ -160,7 +160,7 @@
                         <Image Height="24"
                                Source="Resources\pink seraph crystal.png" />
                         <Label VerticalAlignment="Center"
-                               Content="Currency" />
+                               Content="Валюта" />
                     </StackPanel>
                 </TabItem.Header>
                 <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Auto"
@@ -175,7 +175,7 @@
                         <Image Height="24"
                                Source="Resources\fast travel.png" />
                         <Label VerticalAlignment="Center"
-                               Content="Fast Travel" />
+                               Content="Быстрое перемещение" />
                     </StackPanel>
                 </TabItem.Header>
                 <ContentControl x:Name="FastTravel"
@@ -188,7 +188,7 @@
                                Source="Resources\backpack.png" />
                         <Label VerticalAlignment="Center"
                                Content="{Binding Path=Backpack.Slots.Count}"
-                               ContentStringFormat="Backpack ({0})" />
+                               ContentStringFormat="Рюкзак ({0})" />
                     </StackPanel>
                 </TabItem.Header>
                 <ContentControl x:Name="Backpack"
@@ -201,7 +201,7 @@
                                Source="Resources\bank.png" />
                         <Label VerticalAlignment="Center"
                                Content="{Binding Path=Bank.Slots.Count}"
-                               ContentStringFormat="Bank ({0})" />
+                               ContentStringFormat="Банк ({0})" />
                     </StackPanel>
                 </TabItem.Header>
                 <ContentControl x:Name="Bank"
@@ -213,7 +213,7 @@
                         <Image Height="24"
                                Source="Resources\fugue\document-binary.png" />
                         <Label VerticalAlignment="Center"
-                               Content="Raw" />
+                               Content="Сырые данные" />
                     </StackPanel>
                 </TabItem.Header>
                 <xctk:PropertyGrid AutoGenerateProperties="False"
@@ -281,7 +281,7 @@
                         <Image Height="24"
                                Source="Resources\question mark.png" />
                         <Label VerticalAlignment="Center"
-                               Content="About" />
+                               Content="О программе" />
                     </StackPanel>
                 </TabItem.Header>
                 <ContentControl x:Name="About" />

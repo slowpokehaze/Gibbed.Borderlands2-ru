@@ -52,7 +52,7 @@
     </UserControl.Resources>
     <DockPanel LastChildFill="True">
         <GroupBox DockPanel.Dock="Top"
-                  Header="Last Visited Teleporter">
+                  Header="Последний использованный телепорт">
             <ComboBox ItemsSource="{Binding Source={StaticResource GroupedAvailableTeleporters}}"
                       SelectedValue="{Binding Path=LastVisitedTeleporter}"
                       DisplayMemberPath="Name"
@@ -86,17 +86,17 @@
             <Button>
                 <cal:Message.Attach>[Event Click] = [Action VisitedCheckAll]</cal:Message.Attach>
                 <StackPanel Orientation="Horizontal">
-                    <Label Content="Check All" />
+                    <Label Content="Отметить все" />
                 </StackPanel>
             </Button>
             <Button>
                 <cal:Message.Attach>[Event Click] = [Action VisitedUncheckAll]</cal:Message.Attach>
                 <StackPanel Orientation="Horizontal">
-                    <Label Content="Uncheck All" />
+                    <Label Content="Снять все" />
                 </StackPanel>
             </Button>
         </ToolBar>
-        <GroupBox Header="Visited Teleporters">
+        <GroupBox Header="Посещённые телепорты">
             <ScrollViewer HorizontalScrollBarVisibility="Disabled"
                           VerticalScrollBarVisibility="Auto">
                 <ItemsControl ItemsSource="{Binding Source={StaticResource GroupedVisitedTeleporters}}">

@@ -57,7 +57,7 @@ namespace Gibbed.Borderlands2.SaveEdit
         {
             this.AvailableTeleporters = new ObservableCollection<AssetDisplay>()
             {
-                new AssetDisplay("None", "None", "Base Game")
+                new AssetDisplay("None", "None", "Базовая игра")
             };
 
             this.VisitedTeleporters = new ObservableCollection<VisitedTeleporterDisplay>();
@@ -97,7 +97,7 @@ namespace Gibbed.Borderlands2.SaveEdit
                                ? fsto.Value.DLCExpansion.Package.Id
                                : int.MaxValue)))
             {
-                string group = kv.Value.DLCExpansion == null ? "Base Game" : kv.Value.DLCExpansion.Package.DisplayName;
+                string group = kv.Value.DLCExpansion == null ? "Базовая игра" : kv.Value.DLCExpansion.Package.DisplayName;
                 foreach (var station in kv.Value.Stations)
                 {
                     string displayName = string.IsNullOrEmpty(station.Sign) == false
@@ -163,7 +163,7 @@ namespace Gibbed.Borderlands2.SaveEdit
                 .ThenBy(lts => lts.ResourceName))
             {
                 string group = station.DLCExpansion == null
-                                   ? "Base Game"
+                                   ? "Базовая игра"
                                    : station.DLCExpansion.Package.DisplayName;
                 var displayName = string.IsNullOrEmpty(station.DisplayName) == false
                                       ? station.DisplayName
@@ -177,7 +177,7 @@ namespace Gibbed.Borderlands2.SaveEdit
                 this.AvailableTeleporters.Add(new AssetDisplay(
                     displayName,
                     station.ResourceName,
-                    $"Level Transitions ({group})"));
+                    $"Переходы между уровнями ({group})"));
             }
         }
 

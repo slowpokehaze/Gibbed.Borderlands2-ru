@@ -39,7 +39,7 @@
         </Style>
     </d:DesignerProperties.DesignStyle>
     <StackPanel Orientation="Vertical">
-        <Expander Header="Save"
+        <Expander Header="Сохранение"
                   IsExpanded="True">
             <Grid>
                 <Grid.RowDefinitions>
@@ -55,22 +55,22 @@
                 <Label Grid.Row="0"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Save Guid:" />
+                       Content="GUID сохранения:" />
                 <DockPanel LastChildFill="True"
                            Grid.Row="0"
                            Grid.Column="1"
                            Margin="3">
                     <Button x:Name="RandomizeSaveGuid"
                             DockPanel.Dock="Right"
-                            ToolTip="Randomzie the save guid">
-                        Random
+                            ToolTip="Сгенерировать случайный GUID сохранения">
+                        Случайно
                     </Button>
                     <TextBox Text="{Binding Path=SaveGuid, UpdateSourceTrigger=PropertyChanged}" />
                 </DockPanel>
                 <Label Grid.Row="1"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Save Slot:" />
+                       Content="Слот сохранения:" />
                 <xctk:IntegerUpDown Grid.Row="1"
                                     Grid.Column="1"
                                     Margin="3"
@@ -78,7 +78,7 @@
                 <Label Grid.Row="2"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Platform:" />
+                       Content="Платформа:" />
                 <gbx:MyComboBox Grid.Row="2"
                                 Grid.Column="1"
                                 ItemsSource="{Binding Path=Platforms}"
@@ -88,7 +88,7 @@
                                 Margin="3" />
             </Grid>
         </Expander>
-        <Expander Header="Importing"
+        <Expander Header="Импорт"
                   IsExpanded="True">
             <Grid>
                 <Grid.RowDefinitions>
@@ -111,19 +111,19 @@
                            Grid.Row="0"
                            Grid.Column="1">
                     <Button Margin="3"
-                            Content="Import Skills">
+                            Content="Импорт навыков">
                         <c:Message.Attach>[Event Click] = [Action DoImportSkills]</c:Message.Attach>
                     </Button>
                     <Button Margin="3"
-                            Content="Import Missions">
+                            Content="Импорт заданий">
                         <c:Message.Attach>[Event Click] = [Action DoImportMissions]</c:Message.Attach>
                     </Button>
                     <Button Margin="3"
-                            Content="Import World">
+                            Content="Импорт мира">
                         <c:Message.Attach>[Event Click] = [Action DoImportWorld]</c:Message.Attach>
                     </Button>
                     <Button Margin="3"
-                            Content="Import Stats">
+                            Content="Импорт статистики">
                         <c:Message.Attach>[Event Click] = [Action DoImportStats]</c:Message.Attach>
                     </Button>
                 </WrapPanel>

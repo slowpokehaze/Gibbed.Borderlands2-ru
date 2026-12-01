@@ -176,7 +176,7 @@ namespace Gibbed.Borderlands2.SaveEdit
         private static void BuildCustomizationAssets(CustomizationUsage usage, ObservableCollection<AssetDisplay> target)
         {
             target.Clear();
-            target.Add(new AssetDisplay("None", "None", "Base Game"));
+            target.Add(new AssetDisplay("None", "None", "Базовая игра"));
             var assets = new List<KeyValuePair<AssetDisplay, int>>();
             foreach (var kv in
                 InfoManager.Customizations.Items.Where(
@@ -201,7 +201,7 @@ namespace Gibbed.Borderlands2.SaveEdit
                 }
                 else
                 {
-                    group = "Base Game";
+                    group = "Базовая игра";
                     priority = int.MinValue;
                 }
 

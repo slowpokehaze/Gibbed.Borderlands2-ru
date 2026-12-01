@@ -57,7 +57,7 @@
                 <StackPanel Orientation="Horizontal">
                     <Image Height="24"
                            Source="..\Resources\assaultrifle.png" />
-                    <Label Content="New Weapon" />
+                    <Label Content="Новое оружие" />
                 </StackPanel>
                 <xctk:DropDownButton.DropDownContent>
                     <ItemsControl ItemsSource="{Binding Path=DownloadablePackages}"
@@ -79,7 +79,7 @@
                 <StackPanel Orientation="Horizontal">
                     <Image Height="24"
                            Source="..\Resources\shield.png" />
-                    <Label Content="New Item" />
+                    <Label Content="Новый предмет" />
                 </StackPanel>
                 <xctk:DropDownButton.DropDownContent>
                     <ItemsControl ItemsSource="{Binding Path=DownloadablePackages}"
@@ -102,24 +102,24 @@
                 <StackPanel Orientation="Horizontal">
                     <Image Height="24"
                            Source="..\Resources\fugue\scanner.png" />
-                    <Label Content="Paste Code" />
+                    <Label Content="Вставить код" />
                 </StackPanel>
             </Button>
             <Separator />
             <Button x:Name="SyncEquippedLevels"
-                    ToolTip="Synchronize equipped weapons and items to current experience level">
+                    ToolTip="Синхронизировать экипированные оружие и предметы с текущим уровнем опыта">
                 <StackPanel Orientation="Horizontal">
                     <Image Height="24"
                            Source="..\Resources\fugue\control-090.png" />
-                    <Label Content="Sync Equipped" />
+                    <Label Content="Синхр. экипированное" />
                 </StackPanel>
             </Button>
             <Button x:Name="SyncAllLevels"
-                    ToolTip="Synchronize all weapons and items to current experience level">
+                    ToolTip="Синхронизировать всё оружие и предметы с текущим уровнем опыта">
                 <StackPanel Orientation="Horizontal">
                     <Image Height="24"
                            Source="..\Resources\fugue\control-double-090.png" />
-                    <Label Content="Sync All" />
+                    <Label Content="Синхр. всё" />
                 </StackPanel>
             </Button>
         </ToolBar>
@@ -177,7 +177,7 @@
                                 <Image Source="..\Resources\fugue\printer.png"
                                        Height="16" />
                             </MenuItem.Icon>
-                            <MenuItem.Header>Copy Code</MenuItem.Header>
+                            <MenuItem.Header>Копировать код</MenuItem.Header>
                             <MenuItem.InputGestureText>Ctrl+C</MenuItem.InputGestureText>
                             <c:Message.Attach>CopySelectedSlotCode</c:Message.Attach>
                         </MenuItem>
@@ -187,7 +187,7 @@
                                 <Image Source="..\Resources\fugue\document-copy.png"
                                        Height="16" />
                             </MenuItem.Icon>
-                            <MenuItem.Header>Duplicate</MenuItem.Header>
+                            <MenuItem.Header>Дублировать</MenuItem.Header>
                             <MenuItem.InputGestureText>Ctrl+D</MenuItem.InputGestureText>
                             <c:Message.Attach>DuplicateSelectedSlot</c:Message.Attach>
                         </MenuItem>
@@ -196,7 +196,7 @@
                                 <Image Source="..\Resources\bank.png"
                                        Height="16" />
                             </MenuItem.Icon>
-                            <MenuItem.Header>Bank</MenuItem.Header>
+                            <MenuItem.Header>В банк</MenuItem.Header>
                             <MenuItem.InputGestureText>Ctrl+B</MenuItem.InputGestureText>
                             <c:Message.Attach>BankSelectedSlot</c:Message.Attach>
                         </MenuItem>
@@ -206,7 +206,7 @@
                                 <Image Source="..\Resources\fugue\document-delete.png"
                                        Height="16" />
                             </MenuItem.Icon>
-                            <MenuItem.Header>Delete</MenuItem.Header>
+                            <MenuItem.Header>Удалить</MenuItem.Header>
                             <MenuItem.InputGestureText>Delete</MenuItem.InputGestureText>
                             <c:Message.Attach>DeleteSelectedSlot</c:Message.Attach>
                         </MenuItem>

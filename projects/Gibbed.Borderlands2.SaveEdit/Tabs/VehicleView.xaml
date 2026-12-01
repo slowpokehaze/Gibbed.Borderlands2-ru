@@ -86,7 +86,7 @@
         </CollectionViewSource>
     </UserControl.Resources>
     <StackPanel Orientation="Vertical">
-        <Expander Header="Runner"
+        <Expander Header="Хайвейдер"
                   IsExpanded="True">
             <Grid>
                 <Grid.RowDefinitions>
@@ -101,7 +101,7 @@
                 <Label Grid.Row="0"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Skin #1:" />
+                       Content="Кожа №1:" />
                 <ComboBox Grid.Row="0"
                           Grid.Column="1"
                           Margin="3"
@@ -135,7 +135,7 @@
                 <Label Grid.Row="1"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Skin #2:" />
+                       Content="Кожа №2:" />
                 <ComboBox Grid.Row="1"
                           Grid.Column="1"
                           Margin="3"
@@ -168,7 +168,7 @@
                 </ComboBox>
             </Grid>
         </Expander>
-        <Expander Header="Bandit Technical"
+        <Expander Header="Бандитский «Техникал»"
                   IsExpanded="True">
             <Grid>
                 <Grid.RowDefinitions>
@@ -183,7 +183,7 @@
                 <Label Grid.Row="0"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Skin #1:" />
+                       Content="Кожа №1:" />
                 <ComboBox Grid.Row="0"
                           Grid.Column="1"
                           Margin="3"
@@ -217,7 +217,7 @@
                 <Label Grid.Row="1"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Skin #2:" />
+                       Content="Кожа №2:" />
                 <ComboBox Grid.Row="1"
                           Grid.Column="1"
                           Margin="3"
@@ -250,7 +250,7 @@
                 </ComboBox>
             </Grid>
         </Expander>
-        <Expander Header="Hovercraft"
+        <Expander Header="Ховеркрафт"
                   IsExpanded="True">
             <Grid>
                 <Grid.RowDefinitions>
@@ -265,7 +265,7 @@
                 <Label Grid.Row="0"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Skin #1:" />
+                       Content="Кожа №1:" />
                 <ComboBox Grid.Row="0"
                           Grid.Column="1"
                           Margin="3"
@@ -299,7 +299,7 @@
                 <Label Grid.Row="1"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Skin #2:" />
+                       Content="Кожа №2:" />
                 <ComboBox Grid.Row="1"
                           Grid.Column="1"
                           Margin="3"
@@ -332,7 +332,7 @@
                 </ComboBox>
             </Grid>
         </Expander>
-        <Expander Header="Fan Boat"
+        <Expander Header="Вентиляторная лодка"
                   IsExpanded="True">
             <Grid>
                 <Grid.RowDefinitions>
@@ -347,7 +347,7 @@
                 <Label Grid.Row="0"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Skin #1:" />
+                       Content="Кожа №1:" />
                 <ComboBox Grid.Row="0"
                           Grid.Column="1"
                           Margin="3"
@@ -381,7 +381,7 @@
                 <Label Grid.Row="1"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Skin #2:" />
+                       Content="Кожа №2:" />
                 <ComboBox Grid.Row="1"
                           Grid.Column="1"
                           Margin="3"

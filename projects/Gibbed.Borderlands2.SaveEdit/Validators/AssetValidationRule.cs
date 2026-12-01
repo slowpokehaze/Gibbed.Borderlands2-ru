@@ -62,7 +62,7 @@ namespace Gibbed.Borderlands2.SaveEdit.Validators
             if (value == null ||
                 this._Assets.Contains(value.ToString()) == false)
             {
-                return new ValidationResult(false, "The value is not a valid asset");
+                return new ValidationResult(false, "Значение не является допустимым ассетом");
             }
 
             return new ValidationResult(true, null);

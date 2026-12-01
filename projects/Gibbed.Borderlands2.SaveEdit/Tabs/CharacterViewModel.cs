@@ -172,7 +172,7 @@ namespace Gibbed.Borderlands2.SaveEdit
             if (dlc == null)
             {
                 priority = int.MinValue;
-                return "Base Game";
+                return "Базовая игра";
             }
 
             if (dlc.Package != null)
@@ -297,13 +297,13 @@ namespace Gibbed.Borderlands2.SaveEdit
 
             var selectedHead = this.SelectedHead;
             this.HeadAssets.Clear();
-            this.HeadAssets.Add(new AssetDisplay("None", "None", "Base Game"));
+            this.HeadAssets.Add(new AssetDisplay("None", "None", "Базовая игра"));
             headAssets.OrderBy(kv => kv.Value).Apply(kv => this.HeadAssets.Add(kv.Key));
             this.SelectedHead = selectedHead;
 
             var selectedSkin = this.SelectedSkin;
             this.SkinAssets.Clear();
-            this.SkinAssets.Add(new AssetDisplay("None", "None", "Base Game"));
+            this.SkinAssets.Add(new AssetDisplay("None", "None", "Базовая игра"));
             skinAssets.OrderBy(kv => kv.Value).Apply(kv => this.SkinAssets.Add(kv.Key));
             this.SelectedSkin = selectedSkin;
         }

@@ -312,19 +312,19 @@ namespace Gibbed.Borderlands2.SaveEdit
                     this.DoNewSaveFromPlayerClass(playerClass);
                 })
                 .Rescue<DllNotFoundException>().Execute(
-                    x => new MyMessageBox($"Failed to create save: {x.Message}", "Error")
+                    x => new MyMessageBox($"Не удалось создать сохранение: {x.Message}", "Ошибка")
                              .WithIcon(MessageBoxImage.Error).AsCoroutine())
                 .Rescue<FileFormats.SaveFormatException>().Execute(
-                    x => new MyMessageBox($"Failed to create save: {x.Message}", "Error")
+                    x => new MyMessageBox($"Не удалось создать сохранение: {x.Message}", "Ошибка")
                              .WithIcon(MessageBoxImage.Error).AsCoroutine())
                 .Rescue<FileFormats.SaveCorruptionException>().Execute(
-                    x => new MyMessageBox($"Failed to create save: {x.Message}", "Error")
+                    x => new MyMessageBox($"Не удалось создать сохранение: {x.Message}", "Ошибка")
                              .WithIcon(MessageBoxImage.Error).AsCoroutine())
                 .Rescue().Execute(
                     x =>
                     new MyMessageBox(
-                        $"An exception was thrown (press Ctrl+C to copy):\n\n{x.ToString()}",
-                        "Error")
+                        $"Возникло исключение (нажмите Ctrl+C, чтобы скопировать):\n\n{x.ToString()}",
+                        "Ошибка")
                         .WithIcon(MessageBoxImage.Error).AsCoroutine());
         }
 
@@ -376,19 +376,19 @@ namespace Gibbed.Borderlands2.SaveEdit
                     }
                 })
                 .Rescue<DllNotFoundException>().Execute(
-                    x => new MyMessageBox($"Failed to load save: {x.Message}", "Error")
+                    x => new MyMessageBox($"Не удалось загрузить сохранение: {x.Message}", "Ошибка")
                              .WithIcon(MessageBoxImage.Error).AsCoroutine())
                 .Rescue<FileFormats.SaveFormatException>().Execute(
-                    x => new MyMessageBox($"Failed to load save: {x.Message}", "Error")
+                    x => new MyMessageBox($"Не удалось загрузить сохранение: {x.Message}", "Ошибка")
                              .WithIcon(MessageBoxImage.Error).AsCoroutine())
                 .Rescue<FileFormats.SaveCorruptionException>().Execute(
-                    x => new MyMessageBox($"Failed to load save: {x.Message}", "Error")
+                    x => new MyMessageBox($"Не удалось загрузить сохранение: {x.Message}", "Ошибка")
                              .WithIcon(MessageBoxImage.Error).AsCoroutine())
                 .Rescue().Execute(
                     x =>
                     new MyMessageBox(
-                        $"An exception was thrown (press Ctrl+C to copy):\n\n{x.ToString()}",
-                        "Error")
+                        $"Возникло исключение (нажмите Ctrl+C, чтобы скопировать):\n\n{x.ToString()}",
+                        "Ошибка")
                         .WithIcon(MessageBoxImage.Error).AsCoroutine());
 
 
@@ -398,9 +398,9 @@ namespace Gibbed.Borderlands2.SaveEdit
                 saveFile.SaveGame.IsBadassModeSaveGame = false;
                 yield return
                     new MyMessageBox(
-                        "Your save file was set as 'Badass Mode', and this has now been cleared.\n\n" +
-                        "See http://bit.ly/graveyardsav for more details.",
-                        "Information")
+                        "Файл сохранения был помечен как 'Badass Mode', эта пометка снята.\n\n" +
+                        "Подробнее: http://bit.ly/graveyardsav",
+                        "Информация")
                         .WithIcon(MessageBoxImage.Information);
             }
 
@@ -412,12 +412,12 @@ namespace Gibbed.Borderlands2.SaveEdit
                 {
                     yield return
                         new MyMessageBox(
-                            "There were weapons in the backpack that failed to load. Do you want to remove them?\n\n" +
-                            "If you choose not to remove them, they will remain in your save but will not be editable." +
+                            "Часть оружия в рюкзаке не удалось загрузить. Удалить его?\n\n" +
+                            "Если не удалять, оно останется в сохранении, но не будет редактируемым." +
                             (result != MessageBoxResult.Cancel
-                                 ? "\n\nChoose Cancel to copy error information to the clipboard."
+                                 ? "\n\nВыберите «Отмена», чтобы скопировать информацию об ошибке в буфер обмена."
                                  : ""),
-                            "Warning")
+                            "Предупреждение")
                             .WithButton(result != MessageBoxResult.Cancel
                                             ? MessageBoxButton.YesNoCancel
                                             : MessageBoxButton.YesNo)
@@ -439,7 +439,7 @@ namespace Gibbed.Borderlands2.SaveEdit
                             });
                         if (MyClipboard.SetText(sb.ToString()) != MyClipboard.Result.Success)
                         {
-                            MessageBox.Show("Clipboard failure.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show("Не удалось скопировать в буфер обмена.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -454,12 +454,12 @@ namespace Gibbed.Borderlands2.SaveEdit
                 {
                     yield return
                         new MyMessageBox(
-                            "There were items in the backpack that failed to load. Do you want to remove them?\n\n" +
-                            "If you choose not to remove them, they will remain in your save but will not be editable." +
+                            "Часть предметов в рюкзаке не удалось загрузить. Удалить их?\n\n" +
+                            "Если не удалять, они останутся в сохранении, но не будут редактируемыми." +
                             (result != MessageBoxResult.Cancel
-                                 ? "\n\nChoose Cancel to copy error information to the clipboard."
+                                 ? "\n\nВыберите «Отмена», чтобы скопировать информацию об ошибке в буфер обмена."
                                  : ""),
-                            "Warning")
+                            "Предупреждение")
                             .WithButton(result != MessageBoxResult.Cancel
                                             ? MessageBoxButton.YesNoCancel
                                             : MessageBoxButton.YesNo)
@@ -481,7 +481,7 @@ namespace Gibbed.Borderlands2.SaveEdit
                             });
                         if (MyClipboard.SetText(sb.ToString()) != MyClipboard.Result.Success)
                         {
-                            MessageBox.Show("Clipboard failure.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show("Не удалось скопировать в буфер обмена.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -496,12 +496,12 @@ namespace Gibbed.Borderlands2.SaveEdit
                 {
                     yield return
                         new MyMessageBox(
-                            "There were weapons or items in the bank that failed to load. Do you want to remove them?\n\n" +
-                            "If you choose not to remove them, they will remain in your save but will not be editable." +
+                            "Часть оружия или предметов в банке не удалось загрузить. Удалить их?\n\n" +
+                            "Если не удалять, они останутся в сохранении, но не будут редактируемыми." +
                             (result != MessageBoxResult.Cancel
-                                 ? "\n\nChoose Cancel to copy error information to the clipboard."
+                                 ? "\n\nВыберите «Отмена», чтобы скопировать информацию об ошибке в буфер обмена."
                                  : ""),
-                            "Warning")
+                            "Предупреждение")
                             .WithButton(result != MessageBoxResult.Cancel
                                             ? MessageBoxButton.YesNoCancel
                                             : MessageBoxButton.YesNo)
@@ -523,7 +523,7 @@ namespace Gibbed.Borderlands2.SaveEdit
                             });
                         if (MyClipboard.SetText(sb.ToString()) != MyClipboard.Result.Success)
                         {
-                            MessageBox.Show("Clipboard failure.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show("Не удалось скопировать в буфер обмена.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -547,8 +547,8 @@ namespace Gibbed.Borderlands2.SaveEdit
                 .Execute(
                     x =>
                     new MyMessageBox(
-                        $"An exception was thrown (press Ctrl+C to copy):\n\n{x.ToString()}",
-                        "Error")
+                        $"Возникло исключение (нажмите Ctrl+C, чтобы скопировать):\n\n{x.ToString()}",
+                        "Ошибка")
                         .WithIcon(MessageBoxImage.Error).AsCoroutine());
         }
 
@@ -583,8 +583,8 @@ namespace Gibbed.Borderlands2.SaveEdit
                 .Execute(
                     x =>
                     new MyMessageBox(
-                        $"An exception was thrown (press Ctrl+C to copy):\n\n{x.ToString()}",
-                        "Error")
+                        $"Возникло исключение (нажмите Ctrl+C, чтобы скопировать):\n\n{x.ToString()}",
+                        "Ошибка")
                         .WithIcon(MessageBoxImage.Error).AsCoroutine());
         }
 

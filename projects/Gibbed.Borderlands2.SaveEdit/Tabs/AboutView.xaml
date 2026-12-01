@@ -50,10 +50,10 @@
         <TextBlock Grid.Row="0"
                    TextWrapping="Wrap"
                    Margin="4">
-            <Run Text="Developed by " /><Hyperlink NavigateUri="http://gib.me/"
+            <Run Text="Разработано " /><Hyperlink NavigateUri="http://gib.me/"
                                                    Foreground="{StaticResource Gibbed}"
                                                    gbx:HyperlinkExtensions.IsExternal="true"><Run Text="gibbed"
-                                                                                                  Foreground="{StaticResource Gibbed}" /></Hyperlink><Run Text=" for use with Borderlands 2." />
+                                                                                                  Foreground="{StaticResource Gibbed}" /></Hyperlink><Run Text=" для использования с Borderlands 2." />
         </TextBlock>
         <TextBlock Grid.Row="1"
                    TextWrapping="Wrap"
@@ -61,37 +61,37 @@
                    FontSize="15"
                    FontWeight="Bold"
                    Margin="4">
-            <Run Text="Like what " /><Run Text="gibbed"
-                                          Foreground="{StaticResource Gibbed}" /><Run Text=" has done?" />
+            <Run Text="Понравилось, что " /><Run Text="gibbed"
+                                          Foreground="{StaticResource Gibbed}" /><Run Text=" сделал?" />
             <LineBreak />
-            <Run Text="Consider supporting the developer on " /><Hyperlink NavigateUri="https://patreon.com/gibbed"
+            <Run Text="Поддержать разработчика можно на " /><Hyperlink NavigateUri="https://patreon.com/gibbed"
                                                                            gbx:HyperlinkExtensions.IsExternal="true">Patreon</Hyperlink><Run Text=", " /><Hyperlink NavigateUri="https://ko-fi.com/gibbed"
                                                                                                                                                                     gbx:HyperlinkExtensions.IsExternal="true">Ko-fi</Hyperlink><Run Text=", " /><Hyperlink NavigateUri="https://paypal.me/gibbed"
                                                                                                                                                                                                                                                            gbx:HyperlinkExtensions.IsExternal="true">PayPal</Hyperlink><Run Text="," />
             <LineBreak />
-            <Run Text="or by using the Epic Support-A-Creator Tag &quot;" /><Run Foreground="{StaticResource Gibbed}"
+            <Run Text="или с помощью тега Epic Support-A-Creator &quot;" /><Run Foreground="{StaticResource Gibbed}"
                                                                                  Text="GIBBED" /><Run Text="&quot;." />
         </TextBlock>
         <TextBlock Grid.Row="2"
                    TextWrapping="Wrap"
                    Margin="4">
-            <Run Text="With special thanks to..." />
+            <Run Text="Особая благодарность..." />
             <LineBreak />
             <LineBreak />
-            <Run Text="The following people who went out of their way to support the developer:" />
+            <Run Text="Люди, которые особо поддержали разработчика:" />
             <LineBreak />
             <Run Text="— Erratum Mendelrock, Derch, imchillyb, MadWarrior, Man of Low Moral Fiber, SandyS1, spiff, Xhulifactor, and others who choose to remain anonymous." />
             <LineBreak />
             <LineBreak />
-            <Run Text="The following people who in some way contributed to the development of this save editor:" />
+            <Run Text="Люди, так или иначе способствовавшие разработке этого редактора:" />
             <LineBreak />
             <Run Text="— cake, Crimor, dis_astranagant, DOMIN8, duncanfogg, evil0z, FasuXe, Foran, hi-ban, Jordan, Jusupov, Kryptos, Kyle873, Namidairo, NeuroticTurtle, pclifford, Septarius, Shyke, TechnoJacker, and zylche." />
             <LineBreak />
             <LineBreak />
-            <Run Text="And of course Gearbox Software, for creating Borderlands to begin with!" />
+            <Run Text="И, конечно, Gearbox Software — за то, что вообще создали Borderlands!" />
             <LineBreak />
             <LineBreak />
-            <Run Text="For anyone else I missed, you know who you are!" />
+            <Run Text="Кого забыл упомянуть — вы знаете, кто вы!" />
         </TextBlock>
     </Grid>
 </UserControl>

@@ -67,17 +67,17 @@ namespace Gibbed.Borderlands2.SaveEdit
             var ofr = new MyOpenFileResult()
                 .FilterFiles(
                     ffc => ffc.AddFilter("sav", this._FilterIndex == 1)
-                              .WithDescription("PC Save Files")
+                              .WithDescription("Сохранения PC")
                               .AddFilter("sav", this._FilterIndex == 2)
-                              .WithDescription("Xbox 360 Save Files")
+                              .WithDescription("Сохранения Xbox 360")
                               .AddFilter("sav", this._FilterIndex == 3)
-                              .WithDescription("PlayStation 3 Save Files")
+                              .WithDescription("Сохранения PlayStation 3")
                               .AddFilter("sav", this._FilterIndex == 4)
-                              .WithDescription("PlayStation Vita Save Files")
+                              .WithDescription("Сохранения PlayStation Vita")
                               .AddFilter("sav", this._FilterIndex == 5)
-                              .WithDescription("NVIDIA SHIELD Save Files")
+                              .WithDescription("Сохранения NVIDIA SHIELD")
                               .AddFilter("sav", this._FilterIndex == 6)
-                              .WithDescription("Nintendo Switch Save Files"))
+                              .WithDescription("Сохранения Nintendo Switch"))
                 .WithFileDo(s => fileName = s)
                 .WithFilterIndexDo(i => filterIndex = i);
 
@@ -123,7 +123,7 @@ namespace Gibbed.Borderlands2.SaveEdit
                 .PromptForOverwrite()
                 .FilterFiles(
                     ffc => ffc.AddFilter("sav", true)
-                              .WithDescription("Save Files")
+                              .WithDescription("Файлы сохранений")
                               .AddAllFilesFilter())
                 .WithFileDo(s => fileName = s);
 

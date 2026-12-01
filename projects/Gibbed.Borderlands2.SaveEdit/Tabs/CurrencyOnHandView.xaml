@@ -35,7 +35,7 @@
         </Style>
     </d:DesignerProperties.DesignStyle>
     <StackPanel>
-        <Expander Header="Currency"
+        <Expander Header="Валюта"
                   IsExpanded="True">
             <Grid>
                 <Grid.RowDefinitions>
@@ -61,7 +61,7 @@
                     <Label x:Name="CreditsLabel"
                            Grid.Column="0"
                            HorizontalContentAlignment="Right"
-                           Content="Credits:" />
+                           Content="Кредиты:" />
                 </Grid>
                 <xctk:IntegerUpDown Grid.Row="0"
                                     Grid.Column="1"
@@ -83,7 +83,7 @@
                            Height="24" />
                     <Label Grid.Column="0"
                            HorizontalContentAlignment="Right"
-                           Content="Eridium:" />
+                           Content="Эридиум:" />
                 </Grid>
                 <xctk:IntegerUpDown Grid.Row="1"
                                     Grid.Column="1"
@@ -105,7 +105,7 @@
                            Height="24" />
                     <Label Grid.Column="0"
                            HorizontalContentAlignment="Right"
-                           Content="Seraph Crystals:" />
+                           Content="Кристаллы серафов:" />
                 </Grid>
                 <xctk:IntegerUpDown Grid.Row="2"
                                     Grid.Column="1"
@@ -127,7 +127,7 @@
                            Height="24" />
                     <Label Grid.Column="0"
                            HorizontalContentAlignment="Right"
-                           Content="Torgue Tokens:" />
+                           Content="Жетоны Торга:" />
                 </Grid>
                 <xctk:IntegerUpDown Grid.Row="3"
                                     Grid.Column="1"
@@ -135,7 +135,7 @@
                                     Value="{Binding Path=TorgueTokens, UpdateSourceTrigger=PropertyChanged}" />
             </Grid>
         </Expander>
-        <Expander Header="Reserved (Unused)"
+        <Expander Header="Зарезервировано (не используется)"
                   FontStyle="Italic"
                   IsExpanded="False">
             <Grid>

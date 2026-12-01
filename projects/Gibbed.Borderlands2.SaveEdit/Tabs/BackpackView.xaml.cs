@@ -42,7 +42,7 @@ namespace Gibbed.Borderlands2.SaveEdit
             {
                 Duplicate = new RoutedUICommand("Duplicate", "Duplicate", typeof(BackpackView));
                 Bank = new RoutedUICommand("Bank", "Bank", typeof(BackpackView));
-                CopyCode = new RoutedUICommand("Copy Code", "CopyCode", typeof(BackpackView));
+                CopyCode = new RoutedUICommand("Копировать код", "CopyCode", typeof(BackpackView));
                 Delete = new RoutedUICommand("Delete", "Delete", typeof(BackpackView));
             }
         }

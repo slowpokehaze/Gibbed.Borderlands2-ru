@@ -34,7 +34,7 @@ namespace Gibbed.Borderlands2.SaveEdit.Validators
                 (value is int) == false ||
                 InfoManager.AssetLibraryManager.GetSet((int)value) == null)
             {
-                return new ValidationResult(false, "The value is not a valid asset library set");
+                return new ValidationResult(false, "Значение не является допустимым набором библиотеки ассетов");
             }
 
             return new ValidationResult(true, null);

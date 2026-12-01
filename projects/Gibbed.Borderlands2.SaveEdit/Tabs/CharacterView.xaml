@@ -58,7 +58,7 @@
         </CollectionViewSource>
     </UserControl.Resources>
     <StackPanel Orientation="Vertical">
-        <Expander Header="General"
+        <Expander Header="Общее"
                   IsExpanded="True">
             <Grid>
                 <Grid.RowDefinitions>
@@ -79,7 +79,7 @@
                 <Label Grid.Row="1"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Class:" />
+                       Content="Класс:" />
                 <ComboBox Grid.Row="1"
                           Grid.Column="1"
                           Margin="3"
@@ -113,14 +113,14 @@
                 <Label Grid.Row="2"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Experience Level:" />
+                       Content="Уровень опыта:" />
                 <DockPanel LastChildFill="True"
                            Grid.Row="2"
                            Grid.Column="1"
                            Margin="3">
                     <Button DockPanel.Dock="Right"
-                            Content="Sync"
-                            ToolTip="Synchronize experience level from experience points">
+                            Content="Синхр."
+                            ToolTip="Синхронизировать уровень опыта по очкам опыта">
                         <cal:Message.Attach>[Event Click] = [Action DoSynchronizeExpLevel]</cal:Message.Attach>
                     </Button>
                     <xctk:IntegerUpDown HorizontalAlignment="Stretch"
@@ -130,14 +130,14 @@
                 <Label Grid.Row="3"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Experience Points:" />
+                       Content="Очки опыта:" />
                 <DockPanel LastChildFill="True"
                            Grid.Row="3"
                            Grid.Column="1"
                            Margin="3">
                     <Button DockPanel.Dock="Right"
-                            Content="Sync"
-                            ToolTip="Synchronize experience points from experience level">
+                            Content="Синхр."
+                            ToolTip="Синхронизировать очки опыта по уровню опыта">
                         <cal:Message.Attach>[Event Click] = [Action DoSynchronizeExpPoints]</cal:Message.Attach>
                     </Button>
                     <xctk:IntegerUpDown Minimum="0"
@@ -146,7 +146,7 @@
                 <Label Grid.Row="4"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Overpower Level:" />
+                       Content="Уровень превосходства:" />
                 <xctk:IntegerUpDown Grid.Row="4"
                                     Grid.Column="1"
                                     HorizontalAlignment="Stretch"
@@ -157,7 +157,7 @@
                 <Label Grid.Row="5"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="General Skill Points:" />
+                       Content="Общие очки навыков:" />
                 <xctk:IntegerUpDown Grid.Row="5"
                                     Grid.Column="1"
                                     Margin="3"
@@ -165,14 +165,14 @@
                 <Label Grid.Row="6"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Specialist Skill Points:" />
+                       Content="Специализированные очки навыков:" />
                 <xctk:IntegerUpDown Grid.Row="6"
                                     Grid.Column="1"
                                     Margin="3"
                                     Value="{Binding Path=SpecialistSkillPoints, UpdateSourceTrigger=PropertyChanged}" />
             </Grid>
         </Expander>
-        <Expander Header="Customization"
+        <Expander Header="Внешний вид"
                   IsExpanded="True">
             <Grid>
                 <Grid.RowDefinitions>
@@ -194,7 +194,7 @@
                 <Label Grid.Row="0"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Name:" />
+                       Content="Имя:" />
                 <TextBox Grid.Row="0"
                          Grid.Column="1"
                          Margin="3"
@@ -202,7 +202,7 @@
                 <Label Grid.Row="1"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Head:" />
+                       Content="Голова:" />
                 <ComboBox Grid.Row="1"
                           Grid.Column="1"
                           Margin="3"
@@ -236,7 +236,7 @@
                 <Label Grid.Row="2"
                        Grid.Column="0"
                        HorizontalContentAlignment="Right"
-                       Content="Skin:" />
+                       Content="Кожа:" />
                 <ComboBox Grid.Row="2"
                           Grid.Column="1"
                           Margin="3"

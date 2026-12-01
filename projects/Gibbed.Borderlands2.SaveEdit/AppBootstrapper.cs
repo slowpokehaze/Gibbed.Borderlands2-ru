@@ -113,13 +113,13 @@ directory that has files from a previous version of the save editor
 that are causing a conflict.
 
 Choose Cancel to show the error information.",
-                    "Error",
+                    "Ошибка",
                     MessageBoxButton.OKCancel,
                     MessageBoxImage.Error) == MessageBoxResult.Cancel)
                     {
                         MessageBox.Show(
                             $"An exception was thrown during startup (press Ctrl+C to copy):\n\n{ex}",
-                            "Error",
+                            "Ошибка",
                             MessageBoxButton.OK,
                             MessageBoxImage.Error);
                     }
@@ -132,7 +132,7 @@ Choose Cancel to show the error information.",
                 {
                     MessageBox.Show(
                     $"An exception was thrown during startup (press Ctrl+C to copy):\n\n{ex}",
-                    "Error",
+                    "Ошибка",
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
                 });
@@ -146,7 +146,7 @@ Choose Cancel to show the error information.",
             {
                 MessageBox.Show(
                     $"An unhandled exception was thrown (press Ctrl+C to copy):\n\n{e.Exception}",
-                    "Error",
+                    "Ошибка",
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
             });

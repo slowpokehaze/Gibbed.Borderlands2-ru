@@ -2,6 +2,16 @@
 
 Tools for modding Borderlands 2.
 
+> ## 🇷🇺 Русская локализация
+> Эта версия содержит полный перевод интерфейса редактора на русский язык,
+> а также русские названия игровых данных (части названий оружия и предметов,
+> кастомизации, станции быстрого перемещения, типы оружия, DLC, производители),
+> извлечённые из официальной русской локализации игры.
+>
+> - Отображаемые имена переводятся, внутренние ключи ассетов (`GD_...`) в сейвах не меняются —
+>   сейвы полностью совместимы с оригинальным редактором и игрой.
+> - Перевод данных: `RussianNames` + `Resources/Russian Names.json` в проекте `Gibbed.Borderlands2.GameInfo`.
+
 **Like what I've done?**
 **Consider supporting me on [Patreon](https://patreon.com/gibbed), [Ko-fi](https://ko-fi.com/gibbed), [PayPal](https://paypal.me/gibbed), or by using the Epic Support-A-Creator Tag "GIBBED".**
 

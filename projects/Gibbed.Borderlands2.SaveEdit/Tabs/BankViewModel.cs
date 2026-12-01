@@ -208,7 +208,7 @@ namespace Gibbed.Borderlands2.SaveEdit
                 MyClipboard.ContainsText(TextDataFormat.UnicodeText, out containsUnicodeText) !=
                 MyClipboard.Result.Success)
             {
-                yield return new MyMessageBox("Clipboard failure.", "Error")
+                yield return new MyMessageBox("Не удалось скопировать в буфер обмена.", "Ошибка")
                     .WithIcon(MessageBoxImage.Error);
             }
 
@@ -226,8 +226,8 @@ namespace Gibbed.Borderlands2.SaveEdit
                     if (MyClipboard.GetText(out var codes) != MyClipboard.Result.Success)
                     {
                         MessageBox.Show(
-                            "Clipboard failure.",
-                            "Error",
+                            "Не удалось скопировать в буфер обмена.",
+                            "Ошибка",
                             MessageBoxButton.OK,
                             MessageBoxImage.Error);
                         return;
@@ -279,15 +279,15 @@ namespace Gibbed.Borderlands2.SaveEdit
             if (errors > 0)
             {
                 yield return
-                    new MyMessageBox($"Failed to load {errors} codes.", "Warning")
+                    new MyMessageBox($"Не удалось загрузить кодов: {errors}.", "Предупреждение")
                         .WithIcon(MessageBoxImage.Warning);
             }
             else if (viewModels.Count == 0)
             {
                 yield return
                     new MyMessageBox(
-                        "Did not find any codes in clipboard.",
-                        "Warning")
+                        "В буфере обмена не найдено кодов.",
+                        "Предупреждение")
                         .WithIcon(MessageBoxImage.Warning);
             }
         }
@@ -303,8 +303,8 @@ namespace Gibbed.Borderlands2.SaveEdit
                         if (MyClipboard.SetText("") != MyClipboard.Result.Success)
                         {
                             MessageBox.Show(
-                                "Clipboard failure.",
-                                "Error",
+                                "Не удалось скопировать в буфер обмена.",
+                                "Ошибка",
                                 MessageBoxButton.OK,
                                 MessageBoxImage.Error);
                         }
@@ -324,8 +324,8 @@ namespace Gibbed.Borderlands2.SaveEdit
                     if (MyClipboard.SetText(sb.ToString()) != MyClipboard.Result.Success)
                     {
                         MessageBox.Show(
-                            "Clipboard failure.",
-                            "Error",
+                            "Не удалось скопировать в буфер обмена.",
+                            "Ошибка",
                             MessageBoxButton.OK,
                             MessageBoxImage.Error);
                     }
