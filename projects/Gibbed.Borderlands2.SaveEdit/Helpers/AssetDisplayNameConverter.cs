@@ -45,6 +45,11 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
                 return GetBalanceDisplay(path, null);
             }
 
+            if (IsWeaponPartPath(path) == true)
+            {
+                return GetPartDisplay(path);
+            }
+
             if (InfoManager.WeaponTypes.TryGetValue(path, out var weaponType) == true &&
                 string.IsNullOrEmpty(weaponType.Name) == false)
             {
@@ -266,6 +271,143 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
             }
 
             return $"{name} ({manufacturerName})";
+        }
+
+        private static readonly Dictionary<string, string> PartSlotNames =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                { "Body", "Корпус" },
+                { "Barrel", "Ствол" },
+                { "Grip", "Рукоять" },
+                { "Sight", "Прицел" },
+                { "Stock", "Приклад" },
+                { "Accessory", "Аксессуар" },
+                { "Elemental", "Элемент" },
+                { "Material", "Материал" },
+            };
+
+        private static readonly Dictionary<string, string> AccessoryNames =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                { "Mag", "Магазин" },
+                { "MagSize", "Магазин" },
+                { "Damage", "Урон" },
+                { "Firerate", "Скорострельность" },
+                { "FireRate", "Скорострельность" },
+                { "Accuracy", "Точность" },
+                { "Acc", "Точность" },
+                { "Critical", "Крит" },
+                { "Bayonet", "Штык" },
+                { "Double", "Двойной выстрел" },
+                { "Stability", "Стабилизатор" },
+                { "Bipod", "Сошка" },
+                { "Foregrip", "Цевьё" },
+                { "Mount", "Крепление" },
+                { "Shroud", "Кожух" },
+                { "Clamp", "Зажим" },
+                { "Box", "Короб" },
+                { "BodyMod", "Модификация" },
+                { "Gripper", "Держатель" },
+                { "BulletSpeed", "Скорость пули" },
+                { "Reload", "Перезарядка" },
+                { "Wild", "Разброс" },
+            };
+
+        private static bool IsWeaponPartPath(string path)
+        {
+            if (path == null)
+            {
+                return false;
+            }
+
+            var parts = path.Split('.');
+            if (parts.Length < 3)
+            {
+                return false;
+            }
+
+            return PartSlotNames.ContainsKey(parts[1]) == true;
+        }
+
+        /// <summary>
+        /// Builds a readable part label, e.g. "Ствол (Джейкобс)" or "Материал (Маливан) [3]".
+        /// </summary>
+        private static string GetPartDisplay(string path)
+        {
+            var parts = path.Split('.');
+            var slot = parts[1];
+            var tail = parts[parts.Length - 1];
+
+            if (tail.IndexOf("None", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return "Нет";
+            }
+
+            var slotName = PartSlotNames[slot];
+
+            if (slot == "Elemental")
+            {
+                foreach (var pair in ElementNames)
+                {
+                    if (tail.IndexOf(pair.Key, StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        return $"Элемент ({pair.Value})";
+                    }
+                }
+
+                return "Элемент";
+            }
+
+            string manufacturer = null;
+            foreach (var token in tail.Split('_'))
+            {
+                if (ManufacturerTokens.Contains(token) == true)
+                {
+                    manufacturer = token;
+                    break;
+                }
+            }
+
+            string manufacturerPart = "";
+            if (manufacturer != null)
+            {
+                var manufacturerName =
+                    RussianNames.GetTranslation("Manufacturers", "GD_Manufacturers.Manufacturers." + manufacturer) ??
+                    manufacturer;
+                manufacturerPart = $" ({manufacturerName})";
+            }
+
+            if (slot == "Accessory")
+            {
+                foreach (var pair in AccessoryNames)
+                {
+                    if (tail.IndexOf(pair.Key, StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        return $"Аксессуар ({pair.Value})";
+                    }
+                }
+
+                return $"Аксессуар{manufacturerPart}";
+            }
+
+            if (slot == "Material")
+            {
+                var number = "";
+                var underscore = tail.LastIndexOf('_');
+                if (underscore >= 0 && underscore + 1 < tail.Length)
+                {
+                    var suffix = tail.Substring(underscore + 1);
+                    if (suffix.Length > 0 && suffix.Length <= 2 &&
+                        IsDigits(suffix) == true)
+                    {
+                        number = $" [{suffix}]";
+                    }
+                }
+
+                return $"Материал{manufacturerPart}{number}";
+            }
+
+            return $"{slotName}{manufacturerPart}";
         }
 
         private static string GetManufacturerToken(string path)

@@ -41,6 +41,7 @@
         <gbx:ContainsToVisiblityConverter x:Key="ContainsToVisiblityConverter1" />
         <h:AssetDisplayNameConverter x:Key="AssetDisplayNameConverter" />
         <h:AssetDescriptionConverter x:Key="AssetDescriptionConverter" />
+        <h:PartDescriptionConverter x:Key="PartDescriptionConverter" />
         <v:ItemValidationRule x:Key="ItemValidator" />
         <v:BalanceValidationRule x:Key="BalanceValidator" />
         <v:ManufacturerValidationRule x:Key="ManufacturerValidator" />
@@ -242,6 +243,7 @@
                 </Image.Visibility>
             </Image>
             <gbx:MyComboBox x:Name="AlphaPartComboBox"
+                            ToolTip="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource PartDescriptionConverter}}"
                             IsEditable="true"
                             ItemsSource="{Binding Path=AlphaPartAssets}">
                 <gbx:MyComboBox.ItemTemplate>
@@ -283,6 +285,7 @@
                 </Image.Visibility>
             </Image>
             <gbx:MyComboBox x:Name="BetaPartComboBox"
+                            ToolTip="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource PartDescriptionConverter}}"
                             IsEditable="true"
                             ItemsSource="{Binding Path=BetaPartAssets}">
                 <gbx:MyComboBox.ItemTemplate>
@@ -324,6 +327,7 @@
                 </Image.Visibility>
             </Image>
             <gbx:MyComboBox x:Name="GammaPartComboBox"
+                            ToolTip="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource PartDescriptionConverter}}"
                             IsEditable="true"
                             ItemsSource="{Binding Path=GammaPartAssets}">
                 <gbx:MyComboBox.ItemTemplate>
@@ -365,6 +369,7 @@
                 </Image.Visibility>
             </Image>
             <gbx:MyComboBox x:Name="DeltaPartComboBox"
+                            ToolTip="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource PartDescriptionConverter}}"
                             IsEditable="true"
                             ItemsSource="{Binding Path=DeltaPartAssets}">
                 <gbx:MyComboBox.ItemTemplate>
@@ -406,6 +411,7 @@
                 </Image.Visibility>
             </Image>
             <gbx:MyComboBox x:Name="EpsilonPartComboBox"
+                            ToolTip="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource PartDescriptionConverter}}"
                             IsEditable="true"
                             ItemsSource="{Binding Path=EpsilonPartAssets}">
                 <gbx:MyComboBox.ItemTemplate>
@@ -447,6 +453,7 @@
                 </Image.Visibility>
             </Image>
             <gbx:MyComboBox x:Name="ZetaPartComboBox"
+                            ToolTip="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource PartDescriptionConverter}}"
                             IsEditable="true"
                             ItemsSource="{Binding Path=ZetaPartAssets}">
                 <gbx:MyComboBox.ItemTemplate>
@@ -488,6 +495,7 @@
                 </Image.Visibility>
             </Image>
             <gbx:MyComboBox x:Name="EtaPartComboBox"
+                            ToolTip="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource PartDescriptionConverter}}"
                             IsEditable="true"
                             ItemsSource="{Binding Path=EtaPartAssets}">
                 <gbx:MyComboBox.ItemTemplate>
@@ -529,6 +537,7 @@
                 </Image.Visibility>
             </Image>
             <gbx:MyComboBox x:Name="ThetaPartComboBox"
+                            ToolTip="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource PartDescriptionConverter}}"
                             IsEditable="true"
                             ItemsSource="{Binding Path=ThetaPartAssets}">
                 <gbx:MyComboBox.ItemTemplate>
@@ -570,6 +579,7 @@
                 </Image.Visibility>
             </Image>
             <gbx:MyComboBox x:Name="MaterialPartComboBox"
+                            ToolTip="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource PartDescriptionConverter}}"
                             IsEditable="true"
                             ItemsSource="{Binding Path=MaterialPartAssets}">
                 <gbx:MyComboBox.ItemTemplate>
@@ -595,6 +605,7 @@
                    Grid.Column="1"
                    LastChildFill="True">
             <gbx:MyComboBox x:Name="PrefixPartComboBox"
+                            ToolTip="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource PartDescriptionConverter}}"
                             IsEditable="true">
                 <gbx:MyComboBox.ItemTemplate>
                     <DataTemplate>
@@ -619,6 +630,7 @@
                    Grid.Column="1"
                    LastChildFill="True">
             <gbx:MyComboBox x:Name="TitlePartComboBox"
+                            ToolTip="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource PartDescriptionConverter}}"
                             IsEditable="true">
                 <gbx:MyComboBox.ItemTemplate>
                     <DataTemplate>
