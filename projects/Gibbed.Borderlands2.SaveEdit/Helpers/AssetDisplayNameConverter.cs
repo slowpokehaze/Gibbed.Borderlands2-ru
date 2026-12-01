@@ -286,30 +286,49 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
                 { "Material", "Материал" },
             };
 
-        private static readonly Dictionary<string, string> AccessoryNames =
-            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        // ordered: more specific patterns first
+        private static readonly List<KeyValuePair<string, string>> AccessoryNames =
+            new List<KeyValuePair<string, string>>
             {
-                { "Mag", "Магазин" },
-                { "MagSize", "Магазин" },
-                { "Damage", "Урон" },
-                { "Firerate", "Скорострельность" },
-                { "Accuracy", "Точность" },
-                { "Acc", "Точность" },
-                { "Critical", "Крит" },
-                { "Bayonet", "Штык" },
-                { "Double", "Двойной выстрел" },
-                { "Stability", "Стабилизатор" },
-                { "Bipod", "Сошка" },
-                { "Foregrip", "Цевьё" },
-                { "Mount", "Крепление" },
-                { "Shroud", "Кожух" },
-                { "Clamp", "Зажим" },
-                { "Box", "Короб" },
-                { "BodyMod", "Модификация" },
-                { "Gripper", "Держатель" },
-                { "BulletSpeed", "Скорость пули" },
-                { "Reload", "Перезарядка" },
-                { "Wild", "Разброс" },
+                new KeyValuePair<string, string>("MoonClip", "Лунная обойма"),
+                new KeyValuePair<string, string>("ShotgunShell", "Картечь"),
+                new KeyValuePair<string, string>("VerticalGrip", "Вертикальная рукоять"),
+                new KeyValuePair<string, string>("StockCover", "Накладка приклада"),
+                new KeyValuePair<string, string>("StockTube", "Труба приклада"),
+                new KeyValuePair<string, string>("TipCover", "Наконечник"),
+                new KeyValuePair<string, string>("BulletSpeed", "скорость пули"),
+                new KeyValuePair<string, string>("RocketSpeed", "скорость ракеты"),
+                new KeyValuePair<string, string>("SwapSpeed", "смена оружия"),
+                new KeyValuePair<string, string>("Bayonet", "Штык"),
+                new KeyValuePair<string, string>("MagSize", "Магазин"),
+                new KeyValuePair<string, string>("Mag", "Магазин"),
+                new KeyValuePair<string, string>("FireRate", "Скорострельность"),
+                new KeyValuePair<string, string>("Firerate", "Скорострельность"),
+                new KeyValuePair<string, string>("Accelerated", "Ускорение"),
+                new KeyValuePair<string, string>("Damage", "Урон"),
+                new KeyValuePair<string, string>("Critical", "Крит"),
+                new KeyValuePair<string, string>("Accuracy", "Точность"),
+                new KeyValuePair<string, string>("Accurate", "Точность"),
+                new KeyValuePair<string, string>("Acc", "Точность"),
+                new KeyValuePair<string, string>("Stability", "Стабилизатор"),
+                new KeyValuePair<string, string>("Stabilized", "Стабилизатор"),
+                new KeyValuePair<string, string>("Wild", "Разброс"),
+                new KeyValuePair<string, string>("Reload", "Перезарядка"),
+                new KeyValuePair<string, string>("Double", "Двойной выстрел"),
+                new KeyValuePair<string, string>("Bipod", "Сошка"),
+                new KeyValuePair<string, string>("Foregrip", "Цевьё"),
+                new KeyValuePair<string, string>("Grip", "Цевьё"),
+                new KeyValuePair<string, string>("Mount", "Крепление"),
+                new KeyValuePair<string, string>("Shroud", "Кожух"),
+                new KeyValuePair<string, string>("Clamp", "Зажим"),
+                new KeyValuePair<string, string>("Box", "Короб"),
+                new KeyValuePair<string, string>("BodyMod", "Модификация"),
+                new KeyValuePair<string, string>("Gripper", "Держатель"),
+                new KeyValuePair<string, string>("Handle", "Рукоятка"),
+                new KeyValuePair<string, string>("Laser", "Лазер"),
+                new KeyValuePair<string, string>("Tech", "Тех."),
+                new KeyValuePair<string, string>("Stock", "Приклад"),
+                new KeyValuePair<string, string>("Body", "Корпус"),
             };
 
         private static bool IsWeaponPartPath(string path)
@@ -379,15 +398,29 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
 
             if (slot == "Accessory")
             {
+                string accessoryName = null;
                 foreach (var pair in AccessoryNames)
                 {
                     if (tail.IndexOf(pair.Key, StringComparison.OrdinalIgnoreCase) >= 0)
                     {
-                        return $"Аксессуар ({pair.Value})";
+                        accessoryName = pair.Value;
+                        break;
                     }
                 }
 
-                return $"Аксессуар{manufacturerPart}";
+                if (accessoryName == null)
+                {
+                    accessoryName = "Аксессуар";
+                }
+
+                // tier suffix: trailing or embedded number, e.g. Bayonet_1, Tech_3_Firerate
+                var numberMatch = System.Text.RegularExpressions.Regex.Match(tail, @"_(\d+)");
+                if (numberMatch.Success == true)
+                {
+                    accessoryName += $" [{numberMatch.Groups[1].Value}]";
+                }
+
+                return $"Аксессуар ({accessoryName})";
             }
 
             if (slot == "Material")
