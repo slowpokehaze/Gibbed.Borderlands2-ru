@@ -330,8 +330,9 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
 
         /// <summary>
         /// Builds a readable part label, e.g. "Ствол (Джейкобс)" or "Материал (Маливан) [3]".
+        /// Public so PartDescriptionConverter can do reverse lookups from display names.
         /// </summary>
-        private static string GetPartDisplay(string path)
+        public static string GetPartDisplay(string path)
         {
             var parts = path.Split('.');
             var slot = parts[1];

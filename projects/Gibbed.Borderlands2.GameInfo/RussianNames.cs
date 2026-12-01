@@ -55,6 +55,21 @@ namespace Gibbed.Borderlands2.GameInfo
             return cache.TryGetValue(key, out var translation) == true ? translation : null;
         }
 
+        /// <summary>
+        /// Returns the raw key/value pairs of a section, or null when it does not exist.
+        /// Used for reverse lookups (display name -> asset path).
+        /// </summary>
+        public static IEnumerable<KeyValuePair<string, string>> GetSection(string section)
+        {
+            var data = GetData();
+            if (data.TryGetValue(section, out var map) == false || map == null)
+            {
+                return null;
+            }
+
+            return map;
+        }
+
         public static void Apply()
         {
             var data = GetData();
