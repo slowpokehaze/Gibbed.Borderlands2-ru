@@ -36,7 +36,13 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
             russian = RussianNames.GetTranslation("WeaponBalanceNames", path);
             if (russian != null)
             {
-                return russian;
+                return GetBalanceDisplay(path, russian);
+            }
+
+            if (InfoManager.WeaponBalance != null &&
+                InfoManager.WeaponBalance.TryGetValue(path, out var balance) == true)
+            {
+                return GetBalanceDisplay(path, null);
             }
 
             if (InfoManager.WeaponTypes.TryGetValue(path, out var weaponType) == true &&
@@ -77,6 +83,169 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
         {
             "Bandit", "Dahl", "Hyperion", "Jakobs", "Maliwan", "Tediore", "Torgue", "Vladof",
         };
+
+        private static readonly Dictionary<string, string> RarityByNumber =
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                { "0", "обычный" },
+                { "1", "обычный" },
+                { "2", "необычный" },
+                { "3", "редкий" },
+                { "4", "эпический" },
+                { "5", "легендарный" },
+                { "6", "перламутровый" },
+            };
+
+        private static readonly Dictionary<string, string> RarityByLabel =
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                { "Uncommon", "необычный" },
+                { "Rare", "редкий" },
+                { "VeryRare", "эпический" },
+                { "Alien", "Э-тех" },
+            };
+
+        private static readonly Dictionary<string, string> TypeNames =
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                { "Pistol", "Пистолет" },
+                { "SMG", "Пистолет-пулемёт" },
+                { "SG", "Дробовик" },
+                { "AR", "Штурмовая винтовка" },
+                { "RL", "Ракетомёт" },
+                { "Sniper", "Снайперская винтовка" },
+                { "SR", "Снайперская винтовка" },
+                { "Weapon", "Оружие" },
+            };
+
+        private static readonly Dictionary<string, string> ElementNames =
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                { "Corrosive", "едкий" },
+                { "Fire", "огонь" },
+                { "Shock", "шок" },
+                { "Slag", "слаг" },
+                { "Explosive", "взрыв" },
+            };
+
+        private static bool IsDigits(string text)
+        {
+            if (string.IsNullOrEmpty(text) == true)
+            {
+                return false;
+            }
+
+            foreach (var c in text)
+            {
+                if (char.IsDigit(c) == false)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// Builds a readable balance label with the weapon name/type and rarity,
+        /// e.g. "Череполом (легендарный)" or "Пистолет (Джейкобс) — эпический [4]".
+        /// </summary>
+        private static string GetBalanceDisplay(string path, string name)
+        {
+            var parts = path.Split('.');
+            var tail = parts[parts.Length - 1];
+            var section = parts.Length >= 3 ? parts[parts.Length - 2] : "";
+
+            var tokens = tail.Split('_');
+            string number = null;
+            string label = null;
+            for (int i = 1; i < tokens.Length; i++)
+            {
+                if (IsDigits(tokens[i]) == true)
+                {
+                    number = tokens[i];
+                    if (i + 1 < tokens.Length)
+                    {
+                        label = tokens[i + 1];
+                    }
+
+                    break;
+                }
+            }
+
+            string rarity = null;
+            if (section.Contains("Legendary") == true)
+            {
+                rarity = "легендарный";
+            }
+            else if (section.Contains("Unique") == true)
+            {
+                rarity = "уникальный";
+            }
+            else if (path.Contains("Seraph") == true)
+            {
+                rarity = "серафимский";
+            }
+            else if (path.Contains("BossWeapons") == true ||
+                     path.Contains("Sage_Weapons") == true ||
+                     path.Contains("Aster_Weapons") == true)
+            {
+                // DLC unique weapons (Pimpernel, Sand Hawk, Elephant Gun, Grog Nozzle, ...)
+                rarity = "уникальный";
+            }
+
+            if (rarity == null && label != null)
+            {
+                RarityByLabel.TryGetValue(label, out rarity);
+            }
+
+            if (rarity == null && number != null)
+            {
+                if (string.Equals(label, "Alien", StringComparison.OrdinalIgnoreCase) == true)
+                {
+                    rarity = "Э-тех";
+                }
+                else
+                {
+                    RarityByNumber.TryGetValue(number, out rarity);
+                }
+            }
+
+            if (rarity == null)
+            {
+                rarity = "особый";
+            }
+
+            if (name != null)
+            {
+                return $"{name} ({rarity})";
+            }
+
+            string typeRu;
+            if (TypeNames.TryGetValue(tokens[0], out typeRu) == false)
+            {
+                typeRu = tokens[0];
+            }
+
+            var manufacturerPart = "";
+            if (tokens.Length > 1 && ManufacturerTokens.Contains(tokens[1]) == true)
+            {
+                var manufacturerName =
+                    RussianNames.GetTranslation("Manufacturers", "GD_Manufacturers.Manufacturers." + tokens[1]) ??
+                    tokens[1];
+                manufacturerPart = $" ({manufacturerName})";
+            }
+
+            var elementPart = "";
+            string elementRu;
+            if (label != null && ElementNames.TryGetValue(label, out elementRu) == true)
+            {
+                elementPart = $", стихия: {elementRu}";
+            }
+
+            var numberPart = number != null ? $" [{number}]" : "";
+            return $"{typeRu}{manufacturerPart} — {rarity}{numberPart}{elementPart}";
+        }
 
         private static string GetWeaponTypeDisplay(string path, string name)
         {

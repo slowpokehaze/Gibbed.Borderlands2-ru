@@ -2961,12 +2961,12 @@
                           "GD_Manufacturers.Manufacturers.Hyperion":  "Гиперион",
                           "GD_Manufacturers.Manufacturers.Torgue":  "Торрг",
                           "GD_Manufacturers.Manufacturers.Maliwan":  "Маливан",
-                          "GD_Manufacturers.Manufacturers.Vladof":  "Владов",
                           "GD_Manufacturers.Manufacturers.Stock":  "Боеприпасы",
-                          "GD_Manufacturers.Manufacturers.Bandit":  "Бандитский",
                           "GD_Manufacturers.Manufacturers.Anshin":  "Ансин",
                           "GD_Manufacturers.Manufacturers.Jakobs":  "Джейкобс",
-                          "GD_Manufacturers.Manufacturers.Tediore":  "Тедиор"
+                          "GD_Manufacturers.Manufacturers.Tediore":  "Тедиор",
+                          "GD_Manufacturers.Manufacturers.Bandit":  "Бандит",
+                          "GD_Manufacturers.Manufacturers.Vladof":  "Владоф"
                       },
     "WeaponBalanceNames":  {
                                "GD_Weap_Shotgun.A_Weapons_Unique.SG_Tediore_3_Blockhead":  "Колун",
@@ -3082,7 +3082,10 @@
                                "GD_Sage_HarpoonGun.Balance.Sage_HarpoonGun_Balance":  "Гарпунная пушка",
                                "GD_Weap_SMG.A_Weapons_Legendary.SMG_Hyperion_5_Bitch":  "Сучка",
                                "GD_Weap_Shotgun.A_Weapons_Unique.SG_Hyperion_3_HeartBreaker":  "Разбиватель сердец",
-                               "GD_Orchid_RaidWeapons.RPG.Ahab.Orchid_Seraph_Ahab_Balance":  "Ахав"
+                               "GD_Orchid_RaidWeapons.RPG.Ahab.Orchid_Seraph_Ahab_Balance":  "Ахав",
+                               "GD_Aster_Weapons.Pistols.Pistol_Maliwan_3_GrogNozzle":  "Пушка для грога",
+                               "GD_Weap_Shotgun.A_Weapons_Unique.SG_Hyperion_3_Shotgun1340":  "Дробовик 1340",
+                               "GD_Lobelia_Weapons.Pistol.Pistol_Maliwan_6_Wanderlust":  "Влюбчивость"
                            },
     "WeaponBalanceDescriptions":  {
                                       "GD_Weap_Shotgun.A_Weapons_Legendary.SG_Tediore_5_Deliverance":  "При перезарядке летит сама и ведёт огонь по врагам.",
@@ -3176,6 +3179,8 @@
                                       "GD_Gladiolus_Weapons.Launchers.RL_Torgue_6_Tunguska":  "Ракета с чудовищным уроном летит строго прямо; взрыв огромного радиуса.",
                                       "GD_Weap_Shotgun.A_Weapons_Unique.SG_Jakobs_3_TidalWave":  "Выстреливает пули волной, поднимающейся вверх.",
                                       "GD_Weap_Pistol.A_Weapons_Legendary.Pistol_Dahl_5_Hornet":  "Пули взрываются кислотным облаком; повышенный урон.",
-                                      "GD_Weap_SMG.A_Weapons_Unique.SMG_Maliwan_3_Chulainn":  "При перезарядке переключается на слаг; комбо «слаг + удар током»."
+                                      "GD_Weap_SMG.A_Weapons_Unique.SMG_Maliwan_3_Chulainn":  "При перезарядке переключается на слаг; комбо «слаг + удар током».",
+                                      "GD_Aster_Weapons.Pistols.Pistol_Maliwan_3_GrogNozzle":  "Лечит вас при нанесении урона (оружие Мокси) и обсыпает слагом; пуля летит по дуге. Нельзя продать.",
+                                      "GD_Lobelia_Weapons.Pistol.Pistol_Maliwan_6_Wanderlust":  "Самонаводящиеся пули, бьющие током."
                                   }
 }
