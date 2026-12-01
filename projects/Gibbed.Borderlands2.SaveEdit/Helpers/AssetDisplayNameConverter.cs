@@ -298,6 +298,17 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
             new List<KeyValuePair<string, string>>
             {
                 new KeyValuePair<string, string>("CrackedSash", "Перевязь"),
+                new KeyValuePair<string, string>("LoveThumper", "Влюблённый толкатель"),
+                new KeyValuePair<string, string>("Roid_Order", "Порядок"),
+                new KeyValuePair<string, string>("1340", "Щит 1340"),
+                new KeyValuePair<string, string>("ThresherRaid", "Стероидный (рейд)"),
+                new KeyValuePair<string, string>("Singularity", "Чёрная дыра"),
+                new KeyValuePair<string, string>("DeadlyBloom", "Смертельный первоцвет"),
+                new KeyValuePair<string, string>("Phoenix", "Огненный ястреб"),
+                new KeyValuePair<string, string>("PotOGold", "Горшочек с золотом"),
+                new KeyValuePair<string, string>("Aequitas", "Aequitas"),
+                new KeyValuePair<string, string>("Simulant", "Симулянт"),
+                new KeyValuePair<string, string>("Transformer", "Трансформер"),
                 new KeyValuePair<string, string>("Absorption", "Поглощение"),
                 new KeyValuePair<string, string>("Juggernaut", "Джаггернаут"),
                 new KeyValuePair<string, string>("Chimera", "Химера"),
