@@ -247,6 +247,11 @@
                         <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
                     </DataTemplate>
                 </gbx:MyComboBox.ItemTemplate>
+                <gbx:MyComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem">
+                                <Setter Property="ToolTip" Value="{Binding Converter={StaticResource PartDescriptionConverter}}" />
+                            </Style>
+                        </gbx:MyComboBox.ItemContainerStyle>
                 <ComboBox.Text>
                     <Binding Path="AlphaPart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -289,6 +294,11 @@
                         <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
                     </DataTemplate>
                 </gbx:MyComboBox.ItemTemplate>
+                <gbx:MyComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem">
+                                <Setter Property="ToolTip" Value="{Binding Converter={StaticResource PartDescriptionConverter}}" />
+                            </Style>
+                        </gbx:MyComboBox.ItemContainerStyle>
                 <ComboBox.Text>
                     <Binding Path="BetaPart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -331,6 +341,11 @@
                         <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
                     </DataTemplate>
                 </gbx:MyComboBox.ItemTemplate>
+                <gbx:MyComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem">
+                                <Setter Property="ToolTip" Value="{Binding Converter={StaticResource PartDescriptionConverter}}" />
+                            </Style>
+                        </gbx:MyComboBox.ItemContainerStyle>
                 <ComboBox.Text>
                     <Binding Path="GammaPart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -373,6 +388,11 @@
                         <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
                     </DataTemplate>
                 </gbx:MyComboBox.ItemTemplate>
+                <gbx:MyComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem">
+                                <Setter Property="ToolTip" Value="{Binding Converter={StaticResource PartDescriptionConverter}}" />
+                            </Style>
+                        </gbx:MyComboBox.ItemContainerStyle>
                 <ComboBox.Text>
                     <Binding Path="DeltaPart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -415,6 +435,11 @@
                         <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
                     </DataTemplate>
                 </gbx:MyComboBox.ItemTemplate>
+                <gbx:MyComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem">
+                                <Setter Property="ToolTip" Value="{Binding Converter={StaticResource PartDescriptionConverter}}" />
+                            </Style>
+                        </gbx:MyComboBox.ItemContainerStyle>
                 <ComboBox.Text>
                     <Binding Path="EpsilonPart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -457,6 +482,11 @@
                         <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
                     </DataTemplate>
                 </gbx:MyComboBox.ItemTemplate>
+                <gbx:MyComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem">
+                                <Setter Property="ToolTip" Value="{Binding Converter={StaticResource PartDescriptionConverter}}" />
+                            </Style>
+                        </gbx:MyComboBox.ItemContainerStyle>
                 <ComboBox.Text>
                     <Binding Path="ZetaPart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -499,6 +529,11 @@
                         <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
                     </DataTemplate>
                 </gbx:MyComboBox.ItemTemplate>
+                <gbx:MyComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem">
+                                <Setter Property="ToolTip" Value="{Binding Converter={StaticResource PartDescriptionConverter}}" />
+                            </Style>
+                        </gbx:MyComboBox.ItemContainerStyle>
                 <ComboBox.Text>
                     <Binding Path="EtaPart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -541,6 +576,11 @@
                         <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
                     </DataTemplate>
                 </gbx:MyComboBox.ItemTemplate>
+                <gbx:MyComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem">
+                                <Setter Property="ToolTip" Value="{Binding Converter={StaticResource PartDescriptionConverter}}" />
+                            </Style>
+                        </gbx:MyComboBox.ItemContainerStyle>
                 <ComboBox.Text>
                     <Binding Path="ThetaPart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -583,6 +623,11 @@
                         <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
                     </DataTemplate>
                 </gbx:MyComboBox.ItemTemplate>
+                <gbx:MyComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem">
+                                <Setter Property="ToolTip" Value="{Binding Converter={StaticResource PartDescriptionConverter}}" />
+                            </Style>
+                        </gbx:MyComboBox.ItemContainerStyle>
                 <ComboBox.Text>
                     <Binding Path="MaterialPart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -608,6 +653,11 @@
                         <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
                     </DataTemplate>
                 </gbx:MyComboBox.ItemTemplate>
+                <gbx:MyComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem">
+                                <Setter Property="ToolTip" Value="{Binding Converter={StaticResource PartDescriptionConverter}}" />
+                            </Style>
+                        </gbx:MyComboBox.ItemContainerStyle>
                 <ComboBox.Text>
                     <Binding Path="PrefixPart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -633,6 +683,11 @@
                         <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
                     </DataTemplate>
                 </gbx:MyComboBox.ItemTemplate>
+                <gbx:MyComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem">
+                                <Setter Property="ToolTip" Value="{Binding Converter={StaticResource PartDescriptionConverter}}" />
+                            </Style>
+                        </gbx:MyComboBox.ItemContainerStyle>
                 <ComboBox.Text>
                     <Binding Path="TitlePart"
                              UpdateSourceTrigger="PropertyChanged">
