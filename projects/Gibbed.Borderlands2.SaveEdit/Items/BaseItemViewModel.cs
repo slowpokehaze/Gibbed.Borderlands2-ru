@@ -42,7 +42,7 @@ namespace Gibbed.Borderlands2.SaveEdit
         }
 
         private readonly BaseItem _Item;
-        private string _DisplayName = "Unknown Item";
+        private string _DisplayName = "Неизвестный предмет";
 
         public IPackableSlot BaseSlot
         {
@@ -170,7 +170,7 @@ namespace Gibbed.Borderlands2.SaveEdit
                 return name;
             }
 
-            return "Unknown Item";
+            return "Неизвестный предмет";
         }
 
         private void UpdateDisplayName()
@@ -372,7 +372,7 @@ namespace Gibbed.Borderlands2.SaveEdit
             {
                 if (this.AssetLibrarySetId == 0)
                 {
-                    return "Base Game";
+                    return "Базовая игра";
                 }
 
                 var package = InfoManager.DownloadablePackages
@@ -381,7 +381,7 @@ namespace Gibbed.Borderlands2.SaveEdit
                     .FirstOrDefault(dp => dp.Id == this.AssetLibrarySetId);
                 if (package == null)
                 {
-                    return $"(unknown #{this.AssetLibrarySetId})";
+                    return $"(неизвестно #{this.AssetLibrarySetId})";
                 }
 
                 return $"{package.DisplayName} (#{this.AssetLibrarySetId})";
@@ -423,17 +423,17 @@ namespace Gibbed.Borderlands2.SaveEdit
                 case ItemType.ClassMod:
                 case ItemType.CrossDLCClassMod:
                 {
-                    return "Class Mods";
+                    return "Моды класса";
                 }
 
                 case ItemType.GrenadeMod:
                 {
-                    return "Grenade Mods";
+                    return "Моды гранат";
                 }
 
                 case ItemType.MissionItem:
                 {
-                    return "Mission Items";
+                    return "Предметы заданий";
                 }
 
                 case ItemType.Shield:

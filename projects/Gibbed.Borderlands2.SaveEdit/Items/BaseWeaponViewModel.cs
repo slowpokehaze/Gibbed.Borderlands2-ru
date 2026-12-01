@@ -76,7 +76,7 @@ namespace Gibbed.Borderlands2.SaveEdit
                 return text;
             }
 
-            return "Unknown Weapon";
+            return "Неизвестное оружие";
         }
 
         private void UpdateDisplayName()
@@ -278,7 +278,7 @@ namespace Gibbed.Borderlands2.SaveEdit
             {
                 if (this.AssetLibrarySetId == 0)
                 {
-                    return "Base Game";
+                    return "Базовая игра";
                 }
 
                 var package = InfoManager.DownloadablePackages.Items
@@ -286,7 +286,7 @@ namespace Gibbed.Borderlands2.SaveEdit
                                          .FirstOrDefault(dp => dp.Id == this.AssetLibrarySetId);
                 if (package == null)
                 {
-                    return $"(unknown #{this.AssetLibrarySetId})";
+                    return $"(неизвестно #{this.AssetLibrarySetId})";
                 }
 
                 return $"{package.DisplayName} (#{this.AssetLibrarySetId})";

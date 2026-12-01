@@ -25,6 +25,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:gbx="clr-namespace:Gibbed.Gearbox.WPF;assembly=Gibbed.Gearbox.WPF"
+              xmlns:h="clr-namespace:Gibbed.Borderlands2.SaveEdit.Helpers"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:v="clr-namespace:Gibbed.Borderlands2.SaveEdit.Validators"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -38,6 +39,7 @@
     </d:DesignerProperties.DesignStyle>
     <UserControl.Resources>
         <gbx:ContainsToVisiblityConverter x:Key="ContainsToVisiblityConverter1" />
+        <h:AssetDisplayNameConverter x:Key="AssetDisplayNameConverter" />
         <v:WeaponTypeValidationRule x:Key="WeaponTypeValidator" />
         <v:BalanceValidationRule x:Key="BalanceValidator" />
         <v:ManufacturerValidationRule x:Key="ManufacturerValidator" />
@@ -82,7 +84,7 @@
         <Label Grid.Row="0"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
-               Content="Set:" />
+               Content="Набор:" />
         <Label Grid.Row="0"
                Grid.Column="1"
                HorizontalContentAlignment="Left"
@@ -90,7 +92,7 @@
         <Label Grid.Row="1"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
-               Content="Type:" />
+               Content="Тип:" />
         <DockPanel Grid.Row="1"
                    Grid.Column="1"
                    LastChildFill="True">
@@ -98,7 +100,7 @@
                    Width="16"
                    Margin="2,0,0,0"
                    Source="..\Resources\fugue\exclamation.png"
-                   ToolTip="Unsupported value, weapon will probably be deleted.">
+                   ToolTip="Неподдерживаемое значение — оружие, вероятно, будет удалено.">
                 <Image.Visibility>
                     <MultiBinding Converter="{StaticResource ContainsToVisiblityConverter1}">
                         <Binding ElementName="WeaponTypeComboBox"
@@ -113,6 +115,11 @@
             <gbx:MyComboBox x:Name="WeaponTypeComboBox"
                             IsEditable="true"
                             ItemsSource="{Binding Path=WeaponTypeAssets}">
+                <gbx:MyComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
+                    </DataTemplate>
+                </gbx:MyComboBox.ItemTemplate>
                 <ComboBox.Text>
                     <Binding Path="WeaponType"
                              UpdateSourceTrigger="PropertyChanged">
@@ -126,7 +133,7 @@
         <Label Grid.Row="2"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
-               Content="Balance:" />
+               Content="Баланс:" />
         <DockPanel Grid.Row="2"
                    Grid.Column="1"
                    LastChildFill="True">
@@ -134,7 +141,7 @@
                    Width="16"
                    Margin="2,0,0,0"
                    Source="..\Resources\fugue\exclamation.png"
-                   ToolTip="Unsupported value, weapon will probably be deleted.">
+                   ToolTip="Неподдерживаемое значение — оружие, вероятно, будет удалено.">
                 <Image.Visibility>
                     <MultiBinding Converter="{StaticResource ContainsToVisiblityConverter1}">
                         <Binding ElementName="BalanceComboBox"
@@ -149,6 +156,11 @@
             <gbx:MyComboBox x:Name="BalanceComboBox"
                             IsEditable="true"
                             ItemsSource="{Binding Path=BalanceAssets}">
+                <gbx:MyComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
+                    </DataTemplate>
+                </gbx:MyComboBox.ItemTemplate>
                 <ComboBox.Text>
                     <Binding Path="Balance"
                              UpdateSourceTrigger="PropertyChanged">
@@ -162,13 +174,18 @@
         <Label Grid.Row="3"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
-               Content="Manufacturer:" />
+               Content="Производитель:" />
         <DockPanel Grid.Row="3"
                    Grid.Column="1"
                    LastChildFill="True">
             <gbx:MyComboBox x:Name="ManufacturerComboBox"
                             IsEditable="true"
                             ItemsSource="{Binding Path=ManufacturerAssets}">
+                <gbx:MyComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
+                    </DataTemplate>
+                </gbx:MyComboBox.ItemTemplate>
                 <ComboBox.Text>
                     <Binding Path="Manufacturer"
                              UpdateSourceTrigger="PropertyChanged">
@@ -183,7 +200,7 @@
         <Label Grid.Row="4"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
-               Content="Manufacturer Grade:" />
+               Content="Уровень производителя:" />
         <xctk:IntegerUpDown Grid.Row="4"
                             Grid.Column="1"
                             Value="{Binding Path=ManufacturerGradeIndex, UpdateSourceTrigger=PropertyChanged}"
@@ -192,7 +209,7 @@
         <Label Grid.Row="5"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
-               Content="Body:" />
+               Content="Корпус:" />
         <DockPanel Grid.Row="5"
                    Grid.Column="1"
                    LastChildFill="True">
@@ -200,7 +217,7 @@
                    Width="16"
                    Margin="2,0,0,0"
                    Source="..\Resources\fugue\exclamation.png"
-                   ToolTip="Unsupported value, weapon will probably be deleted.">
+                   ToolTip="Неподдерживаемое значение — оружие, вероятно, будет удалено.">
                 <Image.Visibility>
                     <MultiBinding Converter="{StaticResource ContainsToVisiblityConverter1}">
                         <Binding ElementName="BodyPartComboBox"
@@ -215,6 +232,11 @@
             <gbx:MyComboBox x:Name="BodyPartComboBox"
                             IsEditable="true"
                             ItemsSource="{Binding Path=BodyPartAssets}">
+                <gbx:MyComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
+                    </DataTemplate>
+                </gbx:MyComboBox.ItemTemplate>
                 <ComboBox.Text>
                     <Binding Path="BodyPart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -228,7 +250,7 @@
         <Label Grid.Row="6"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
-               Content="Grip:" />
+               Content="Рукоять:" />
         <DockPanel Grid.Row="6"
                    Grid.Column="1"
                    LastChildFill="True">
@@ -236,7 +258,7 @@
                    Width="16"
                    Margin="2,0,0,0"
                    Source="..\Resources\fugue\exclamation.png"
-                   ToolTip="Unsupported value, weapon will probably be deleted.">
+                   ToolTip="Неподдерживаемое значение — оружие, вероятно, будет удалено.">
                 <Image.Visibility>
                     <MultiBinding Converter="{StaticResource ContainsToVisiblityConverter1}">
                         <Binding ElementName="GripPartComboBox"
@@ -251,6 +273,11 @@
             <gbx:MyComboBox x:Name="GripPartComboBox"
                             IsEditable="true"
                             ItemsSource="{Binding Path=GripPartAssets}">
+                <gbx:MyComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
+                    </DataTemplate>
+                </gbx:MyComboBox.ItemTemplate>
                 <ComboBox.Text>
                     <Binding Path="GripPart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -264,7 +291,7 @@
         <Label Grid.Row="7"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
-               Content="Barrel:" />
+               Content="Ствол:" />
         <DockPanel Grid.Row="7"
                    Grid.Column="1"
                    LastChildFill="True">
@@ -272,7 +299,7 @@
                    Width="16"
                    Margin="2,0,0,0"
                    Source="..\Resources\fugue\exclamation.png"
-                   ToolTip="Unsupported value, weapon will probably be deleted.">
+                   ToolTip="Неподдерживаемое значение — оружие, вероятно, будет удалено.">
                 <Image.Visibility>
                     <MultiBinding Converter="{StaticResource ContainsToVisiblityConverter1}">
                         <Binding ElementName="BarrelPartComboBox"
@@ -287,6 +314,11 @@
             <gbx:MyComboBox x:Name="BarrelPartComboBox"
                             IsEditable="true"
                             ItemsSource="{Binding Path=BarrelPartAssets}">
+                <gbx:MyComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
+                    </DataTemplate>
+                </gbx:MyComboBox.ItemTemplate>
                 <ComboBox.Text>
                     <Binding Path="BarrelPart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -300,7 +332,7 @@
         <Label Grid.Row="8"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
-               Content="Sight:" />
+               Content="Прицел:" />
         <DockPanel Grid.Row="8"
                    Grid.Column="1"
                    LastChildFill="True">
@@ -308,7 +340,7 @@
                    Width="16"
                    Margin="2,0,0,0"
                    Source="..\Resources\fugue\exclamation.png"
-                   ToolTip="Unsupported value, weapon will probably be deleted.">
+                   ToolTip="Неподдерживаемое значение — оружие, вероятно, будет удалено.">
                 <Image.Visibility>
                     <MultiBinding Converter="{StaticResource ContainsToVisiblityConverter1}">
                         <Binding ElementName="SightPartComboBox"
@@ -323,6 +355,11 @@
             <gbx:MyComboBox x:Name="SightPartComboBox"
                             IsEditable="true"
                             ItemsSource="{Binding Path=SightPartAssets}">
+                <gbx:MyComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
+                    </DataTemplate>
+                </gbx:MyComboBox.ItemTemplate>
                 <ComboBox.Text>
                     <Binding Path="SightPart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -336,7 +373,7 @@
         <Label Grid.Row="9"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
-               Content="Stock:" />
+               Content="Приклад:" />
         <DockPanel Grid.Row="9"
                    Grid.Column="1"
                    LastChildFill="True">
@@ -344,7 +381,7 @@
                    Width="16"
                    Margin="2,0,0,0"
                    Source="..\Resources\fugue\exclamation.png"
-                   ToolTip="Unsupported value, weapon will probably be deleted.">
+                   ToolTip="Неподдерживаемое значение — оружие, вероятно, будет удалено.">
                 <Image.Visibility>
                     <MultiBinding Converter="{StaticResource ContainsToVisiblityConverter1}">
                         <Binding ElementName="StockPartComboBox"
@@ -359,6 +396,11 @@
             <gbx:MyComboBox x:Name="StockPartComboBox"
                             IsEditable="true"
                             ItemsSource="{Binding Path=StockPartAssets}">
+                <gbx:MyComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
+                    </DataTemplate>
+                </gbx:MyComboBox.ItemTemplate>
                 <ComboBox.Text>
                     <Binding Path="StockPart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -372,7 +414,7 @@
         <Label Grid.Row="10"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
-               Content="Elemental:" />
+               Content="Элемент:" />
         <DockPanel Grid.Row="10"
                    Grid.Column="1"
                    LastChildFill="True">
@@ -380,7 +422,7 @@
                    Width="16"
                    Margin="2,0,0,0"
                    Source="..\Resources\fugue\exclamation.png"
-                   ToolTip="Unsupported value, weapon will probably be deleted.">
+                   ToolTip="Неподдерживаемое значение — оружие, вероятно, будет удалено.">
                 <Image.Visibility>
                     <MultiBinding Converter="{StaticResource ContainsToVisiblityConverter1}">
                         <Binding ElementName="ElementalPartComboBox"
@@ -395,6 +437,11 @@
             <gbx:MyComboBox x:Name="ElementalPartComboBox"
                             IsEditable="true"
                             ItemsSource="{Binding Path=ElementalPartAssets}">
+                <gbx:MyComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
+                    </DataTemplate>
+                </gbx:MyComboBox.ItemTemplate>
                 <ComboBox.Text>
                     <Binding Path="ElementalPart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -408,7 +455,7 @@
         <Label Grid.Row="11"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
-               Content="Accessory #1:" />
+               Content="Аксессуар №1:" />
         <DockPanel Grid.Row="11"
                    Grid.Column="1"
                    LastChildFill="True">
@@ -416,7 +463,7 @@
                    Width="16"
                    Margin="2,0,0,0"
                    Source="..\Resources\fugue\exclamation.png"
-                   ToolTip="Unsupported value, weapon will probably be deleted.">
+                   ToolTip="Неподдерживаемое значение — оружие, вероятно, будет удалено.">
                 <Image.Visibility>
                     <MultiBinding Converter="{StaticResource ContainsToVisiblityConverter1}">
                         <Binding ElementName="Accessory1PartComboBox"
@@ -431,6 +478,11 @@
             <gbx:MyComboBox x:Name="Accessory1PartComboBox"
                             IsEditable="true"
                             ItemsSource="{Binding Path=Accessory1PartAssets}">
+                <gbx:MyComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
+                    </DataTemplate>
+                </gbx:MyComboBox.ItemTemplate>
                 <ComboBox.Text>
                     <Binding Path="Accessory1Part"
                              UpdateSourceTrigger="PropertyChanged">
@@ -444,7 +496,7 @@
         <Label Grid.Row="12"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
-               Content="Accessory #2:" />
+               Content="Аксессуар №2:" />
         <DockPanel Grid.Row="12"
                    Grid.Column="1"
                    LastChildFill="True">
@@ -452,7 +504,7 @@
                    Width="16"
                    Margin="2,0,0,0"
                    Source="..\Resources\fugue\exclamation.png"
-                   ToolTip="Unsupported value, weapon will probably be deleted.">
+                   ToolTip="Неподдерживаемое значение — оружие, вероятно, будет удалено.">
                 <Image.Visibility>
                     <MultiBinding Converter="{StaticResource ContainsToVisiblityConverter1}">
                         <Binding ElementName="Accessory2PartComboBox"
@@ -467,6 +519,11 @@
             <gbx:MyComboBox x:Name="Accessory2PartComboBox"
                             IsEditable="true"
                             ItemsSource="{Binding Path=Accessory2PartAssets}">
+                <gbx:MyComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
+                    </DataTemplate>
+                </gbx:MyComboBox.ItemTemplate>
                 <ComboBox.Text>
                     <Binding Path="Accessory2Part"
                              UpdateSourceTrigger="PropertyChanged">
@@ -480,7 +537,7 @@
         <Label Grid.Row="13"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
-               Content="Material:" />
+               Content="Материал:" />
         <DockPanel Grid.Row="13"
                    Grid.Column="1"
                    LastChildFill="True">
@@ -488,7 +545,7 @@
                    Width="16"
                    Margin="2,0,0,0"
                    Source="..\Resources\fugue\exclamation.png"
-                   ToolTip="Unsupported value, weapon will probably be deleted.">
+                   ToolTip="Неподдерживаемое значение — оружие, вероятно, будет удалено.">
                 <Image.Visibility>
                     <MultiBinding Converter="{StaticResource ContainsToVisiblityConverter1}">
                         <Binding ElementName="MaterialPartComboBox"
@@ -503,6 +560,11 @@
             <gbx:MyComboBox x:Name="MaterialPartComboBox"
                             IsEditable="true"
                             ItemsSource="{Binding Path=MaterialPartAssets}">
+                <gbx:MyComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
+                    </DataTemplate>
+                </gbx:MyComboBox.ItemTemplate>
                 <ComboBox.Text>
                     <Binding Path="MaterialPart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -516,12 +578,17 @@
         <Label Grid.Row="14"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
-               Content="Prefix:" />
+               Content="Префикс:" />
         <DockPanel Grid.Row="14"
                    Grid.Column="1"
                    LastChildFill="True">
             <gbx:MyComboBox x:Name="PrefixPartComboBox"
                             IsEditable="true">
+                <gbx:MyComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
+                    </DataTemplate>
+                </gbx:MyComboBox.ItemTemplate>
                 <ComboBox.Text>
                     <Binding Path="PrefixPart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -535,12 +602,17 @@
         <Label Grid.Row="15"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
-               Content="Title:" />
+               Content="Название:" />
         <DockPanel Grid.Row="15"
                    Grid.Column="1"
                    LastChildFill="True">
             <gbx:MyComboBox x:Name="TitlePartComboBox"
                             IsEditable="true">
+                <gbx:MyComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource AssetDisplayNameConverter}}" />
+                    </DataTemplate>
+                </gbx:MyComboBox.ItemTemplate>
                 <ComboBox.Text>
                     <Binding Path="TitlePart"
                              UpdateSourceTrigger="PropertyChanged">
@@ -554,7 +626,7 @@
         <Label Grid.Row="16"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
-               Content="Game Stage:" />
+               Content="Уровень предмета:" />
         <xctk:IntegerUpDown Grid.Row="16"
                             Grid.Column="1"
                             Value="{Binding Path=GameStage, UpdateSourceTrigger=PropertyChanged}"
@@ -564,27 +636,27 @@
                Grid.Column="0"
                HorizontalContentAlignment="Right"
                VerticalContentAlignment="Top"
-               Content="Quick Slot:" />
+               Content="Быстрый слот:" />
         <StackPanel Grid.Row="17"
                     Grid.Column="1"
                     StackPanel.Orientation="Vertical">
-            <RadioButton Content="None"
+            <RadioButton Content="Нет"
                          IsChecked="{Binding Path=QuickSlot, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=None}"
                          VerticalAlignment="Center">
             </RadioButton>
-            <RadioButton Content="Up"
+            <RadioButton Content="Вверх"
                          IsChecked="{Binding Path=QuickSlot, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Up}"
                          VerticalAlignment="Center">
             </RadioButton>
-            <RadioButton Content="Down"
+            <RadioButton Content="Вниз"
                          IsChecked="{Binding Path=QuickSlot, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Down}"
                          VerticalAlignment="Center">
             </RadioButton>
-            <RadioButton Content="Left"
+            <RadioButton Content="Влево"
                          IsChecked="{Binding Path=QuickSlot, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Left}"
                          VerticalAlignment="Center">
             </RadioButton>
-            <RadioButton Content="Right"
+            <RadioButton Content="Вправо"
                          IsChecked="{Binding Path=QuickSlot, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Right}"
                          VerticalAlignment="Center">
             </RadioButton>
@@ -593,19 +665,19 @@
                Grid.Column="0"
                HorizontalContentAlignment="Right"
                VerticalContentAlignment="Top"
-               Content="Mark:" />
+               Content="Отметка:" />
         <StackPanel Grid.Row="18"
                     Grid.Column="1"
                     StackPanel.Orientation="Vertical">
-            <RadioButton Content="Standard"
+            <RadioButton Content="Обычное"
                          IsChecked="{Binding Path=Mark, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Standard}"
                          VerticalAlignment="Center">
             </RadioButton>
-            <RadioButton Content="Favorite"
+            <RadioButton Content="Избранное"
                          IsChecked="{Binding Path=Mark, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Favorite}"
                          VerticalAlignment="Center">
             </RadioButton>
-            <RadioButton Content="Trash"
+            <RadioButton Content="Мусор"
                          IsChecked="{Binding Path=Mark, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Trash}"
                          VerticalAlignment="Center">
             </RadioButton>
