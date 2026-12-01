@@ -61,6 +61,8 @@ namespace Gibbed.Borderlands2.GameInfo
             TravelStations = Loaders.TravelStationDefinitionLoader.Load(DownloadableContents);
             FastTravelStationOrdering = Loaders.FastTravelStationOrderingLoader.Load(
                 TravelStations, DownloadableContents);
+
+            RussianNames.Apply();
         }
 
         // Just a way to get the static initializer called.

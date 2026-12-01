@@ -34,5 +34,6 @@
     <EmbeddedResource Include="Resources\Dumps\Weapon Part Lists.json" />
     <EmbeddedResource Include="Resources\Dumps\Weapon Types.json" />
     <EmbeddedResource Include="Resources\Platform Configurations.json" />
+    <EmbeddedResource Include="Resources\Russian Names.json" />
   </ItemGroup>
 </Project>
