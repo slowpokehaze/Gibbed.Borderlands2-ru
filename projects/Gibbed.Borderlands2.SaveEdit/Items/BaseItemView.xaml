@@ -40,6 +40,7 @@
     <UserControl.Resources>
         <gbx:ContainsToVisiblityConverter x:Key="ContainsToVisiblityConverter1" />
         <h:AssetDisplayNameConverter x:Key="AssetDisplayNameConverter" />
+        <h:AssetDescriptionConverter x:Key="AssetDescriptionConverter" />
         <v:ItemValidationRule x:Key="ItemValidator" />
         <v:BalanceValidationRule x:Key="BalanceValidator" />
         <v:ManufacturerValidationRule x:Key="ManufacturerValidator" />
@@ -639,5 +640,23 @@
                             Value="{Binding Path=GameStage, UpdateSourceTrigger=PropertyChanged}"
                             Minimum="0"
                             Maximum="127" />
-    </Grid>
+    
+        <TextBlock Grid.Row="18"
+                   Grid.Column="0"
+                   Grid.ColumnSpan="2"
+                   Margin="5,4,5,2"
+                   VerticalAlignment="Top"
+                   TextWrapping="Wrap"
+                   Text="{Binding Text, ElementName=BalanceComboBox, Converter={StaticResource AssetDescriptionConverter}}">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Style.Triggers>
+                        <Trigger Property="Text" Value="">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+</Grid>
 </UserControl>

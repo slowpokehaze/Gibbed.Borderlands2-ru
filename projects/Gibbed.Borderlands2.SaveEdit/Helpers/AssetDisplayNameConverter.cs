@@ -33,6 +33,12 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
                 return russian;
             }
 
+            russian = RussianNames.GetTranslation("WeaponBalanceNames", path);
+            if (russian != null)
+            {
+                return russian;
+            }
+
             if (InfoManager.WeaponTypes.TryGetValue(path, out var weaponType) == true &&
                 string.IsNullOrEmpty(weaponType.Name) == false)
             {
