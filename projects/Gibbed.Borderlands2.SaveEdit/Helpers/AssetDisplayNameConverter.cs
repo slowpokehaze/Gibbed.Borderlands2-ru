@@ -8,6 +8,7 @@
  */
 
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Windows.Data;
 using Gibbed.Borderlands2.GameInfo;
@@ -35,7 +36,9 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
             if (InfoManager.WeaponTypes.TryGetValue(path, out var weaponType) == true &&
                 string.IsNullOrEmpty(weaponType.Name) == false)
             {
-                return weaponType.Name;
+                // Weapon types repeat per manufacturer (8x "Пистолет" etc.),
+                // so qualify the display name with the manufacturer.
+                return GetWeaponTypeDisplay(path, weaponType.Name);
             }
 
             if (InfoManager.WeaponNameParts.TryGetValue(path, out var weaponNamePart) == true &&
@@ -62,6 +65,60 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
             throw new NotSupportedException();
+        }
+
+        private static readonly HashSet<string> ManufacturerTokens = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "Bandit", "Dahl", "Hyperion", "Jakobs", "Maliwan", "Tediore", "Torgue", "Vladof",
+        };
+
+        private static string GetWeaponTypeDisplay(string path, string name)
+        {
+            var manufacturer = GetManufacturerToken(path);
+            if (manufacturer == null)
+            {
+                return name;
+            }
+
+            var manufacturerName =
+                RussianNames.GetTranslation("Manufacturers", "GD_Manufacturers.Manufacturers." + manufacturer) ??
+                manufacturer;
+
+            // DLC weapon types duplicate main-game ones; mark them.
+            if (path.StartsWith("GD_Anemone", StringComparison.OrdinalIgnoreCase) == true)
+            {
+                return $"{name} ({manufacturerName}, DLC)";
+            }
+
+            return $"{name} ({manufacturerName})";
+        }
+
+        private static string GetManufacturerToken(string path)
+        {
+            var separator = path.LastIndexOf('.');
+            if (separator < 0)
+            {
+                return null;
+            }
+
+            var tail = path.Substring(separator + 1);
+            var underscore = tail.IndexOf('_');
+            if (underscore < 0)
+            {
+                return null;
+            }
+
+            var rest = tail.Substring(underscore + 1);
+            var tokens = rest.Split('_');
+
+            // "WT_SMG_Hyperion" has the manufacturer in the second token.
+            var index = string.Equals(tokens[0], "SMG", StringComparison.OrdinalIgnoreCase) == true ? 1 : 0;
+            if (index >= tokens.Length)
+            {
+                return null;
+            }
+
+            return ManufacturerTokens.Contains(tokens[index]) == true ? tokens[index] : null;
         }
     }
 }
