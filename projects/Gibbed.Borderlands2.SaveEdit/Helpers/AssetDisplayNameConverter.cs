@@ -289,6 +289,11 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
                 { "Delivery", "Доставка" },
                 { "Fuse", "Фитиль" },
                 { "Sphere", "Радиус" },
+                { "Damage", "Урон" },
+                { "DamageRadius", "Радиус урона" },
+                { "ChildCount", "Дочерние гранаты" },
+                { "StatusDamage", "Урон эффектов" },
+                { "Trigger", "Запал" },
                 { "Elemental", "Элемент" },
                 { "Material", "Материал" },
             };
@@ -313,7 +318,6 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
                 new KeyValuePair<string, string>("Juggernaut", "Джаггернаут"),
                 new KeyValuePair<string, string>("Chimera", "Химера"),
                 new KeyValuePair<string, string>("Booster", "Бустер"),
-                new KeyValuePair<string, string>("ThresherRaid", "Стероидный (рейд)"),
                 new KeyValuePair<string, string>("Impact", "Импакт"),
                 new KeyValuePair<string, string>("Spike", "Шипы"),
                 new KeyValuePair<string, string>("Roid", "Стероидный"),
@@ -424,8 +428,70 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
                 manufacturerPart = $" ({manufacturerName})";
             }
 
+            if (slot == "Delivery" || slot == "Payload")
+            {
+                if (IsGrenadePath(path) == true)
+                {
+                    foreach (var pair in GrenadePartNames)
+                    {
+                        if (tail.IndexOf(pair.Key, StringComparison.OrdinalIgnoreCase) >= 0)
+                        {
+                            return $"{slotName} ({pair.Value})";
+                        }
+                    }
+                }
+
+                return slotName;
+            }
+
+            if (slot == "DamageRadius" && IsGrenadePath(path) == true)
+            {
+                foreach (var pair in GrenadeRadiusNames)
+                {
+                    if (tail.IndexOf(pair.Key, StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        return $"{slotName} ({pair.Value})";
+                    }
+                }
+
+                return slotName;
+            }
+
+            // grenade stat parts come in levels: Damage_Grade0..7, Trigger_Grade3, ...
+            if (slot != "Accessory" && IsGrenadePath(path) == true)
+            {
+                var gradeMatch = System.Text.RegularExpressions.Regex.Match(tail, @"Grade(\d+)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                if (gradeMatch.Success == true)
+                {
+                    return $"{slotName} [{gradeMatch.Groups[1].Value}]";
+                }
+            }
+
             if (slot == "Accessory")
             {
+                // grenade accessory = elemental damage bonus in grades
+                if (IsGrenadePath(path) == true)
+                {
+                    string elementRu2 = null;
+                    foreach (var pair in ElementNames)
+                    {
+                        if (tail.IndexOf(pair.Key, StringComparison.OrdinalIgnoreCase) >= 0)
+                        {
+                            elementRu2 = pair.Value;
+                            break;
+                        }
+                    }
+
+                    var grenadeGrade = System.Text.RegularExpressions.Regex.Match(tail, @"Grade(\d+)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                    var level = grenadeGrade.Success == true ? $" [{grenadeGrade.Groups[1].Value}]" : "";
+                    if (elementRu2 != null)
+                    {
+                        return $"Стихийный бонус ({elementRu2}){level}";
+                    }
+
+                    return $"Аксессуар{level}";
+                }
+
                 string accessoryName = null;
                 foreach (var pair in AccessoryNames)
                 {
@@ -474,6 +540,61 @@ namespace Gibbed.Borderlands2.SaveEdit.Helpers
             }
 
             return $"{slotName}{manufacturerPart}";
+        }
+
+        // ordered: more specific patterns first — grenade delivery/payload tails
+        private static readonly List<KeyValuePair<string, string>> GrenadePartNames =
+            new List<KeyValuePair<string, string>>
+            {
+                // delivery
+                new KeyValuePair<string, string>("Homing_Sticky", "самонаводящаяся, липкая"),
+                new KeyValuePair<string, string>("Homing", "самонаводящаяся"),
+                new KeyValuePair<string, string>("Lob_Flamer", "навесная, огнемёт"),
+                new KeyValuePair<string, string>("Lob_Sticky", "навесная, липкая"),
+                new KeyValuePair<string, string>("Lob", "навесная"),
+                new KeyValuePair<string, string>("LongBow_Sticky", "Лонгбоу, липкая"),
+                new KeyValuePair<string, string>("LongBow", "Лонгбоу (дальний бросок)"),
+                new KeyValuePair<string, string>("Fastball", "Фастбол"),
+                new KeyValuePair<string, string>("NastySurprise", "Мерзкий сюрприз"),
+                new KeyValuePair<string, string>("RollingThunder", "Гремящий гром"),
+                new KeyValuePair<string, string>("Rubberized", "резиновая"),
+                new KeyValuePair<string, string>("SkyRocket", "фейерверк"),
+                new KeyValuePair<string, string>("ChainLightning", "цепная молния"),
+                new KeyValuePair<string, string>("LightningBolt", "грозовая стрелa"),
+                new KeyValuePair<string, string>("FireStorm", "огненный шторм"),
+                new KeyValuePair<string, string>("Fireball", "огненный шар"),
+                new KeyValuePair<string, string>("MagicMissileRare", "магическая ракета (редкая)"),
+                new KeyValuePair<string, string>("MagicMissile", "магическая ракета"),
+                new KeyValuePair<string, string>("Blade", "клинок"),
+                // payload
+                new KeyValuePair<string, string>("BonusPackage", "Бонус-пакет"),
+                new KeyValuePair<string, string>("BouncingBetty", "Прыгающая Бетти"),
+                new KeyValuePair<string, string>("BouncingBonny", "Прыгающая Бонни"),
+                new KeyValuePair<string, string>("FlameSpurt", "Огненный фонтан"),
+                new KeyValuePair<string, string>("FusterCluck", "Каша-малаша"),
+                new KeyValuePair<string, string>("KissOfDeath", "Поцелуй смерти"),
+                new KeyValuePair<string, string>("Exterminator", "Истребитель"),
+                new KeyValuePair<string, string>("Singularity", "Чёрная дыра"),
+                new KeyValuePair<string, string>("Quasar", "Квазар"),
+                new KeyValuePair<string, string>("Transfusion", "Трансфузия"),
+                new KeyValuePair<string, string>("AreaEffect", "область действия"),
+                new KeyValuePair<string, string>("Standard", "стандартный"),
+                new KeyValuePair<string, string>("Mirv", "МИРВ"),
+                new KeyValuePair<string, string>("Leech", "Пиявка"),
+            };
+
+        private static readonly Dictionary<string, string> GrenadeRadiusNames =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                { "ExtraLarge", "очень большой" },
+                { "Large", "большой" },
+                { "Normal", "обычный" },
+                { "Small", "малый" },
+            };
+
+        private static bool IsGrenadePath(string path)
+        {
+            return path.IndexOf("GrenadeMods", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         private static string GetManufacturerToken(string path)
